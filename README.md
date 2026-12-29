@@ -151,7 +151,6 @@ Your photo, or what you typed, goes to Claude when you press a button, not befor
 - White paper on a nearly white desk is sometimes not found. Then press **Mark the corners** and drag the four dots.
 - Small, blurry photos are hard. It then says what it can't read and asks.
 - Very pale pencil can get lost with the paper. Then the paper stays on the board, or **Show photo** brings it back.
-- Apart from Kerim, no students have tried it yet.
 
 ## Work on it
 
@@ -175,9 +174,9 @@ The first checks the reading, lifting, writing and drawing. The second uses the 
 
 ## How AI was used
 
-- **The idea:** Kerim Lahmar formulated it: a phone leans next to your homework, and a whiteboard on your computer shows what your answers would look like. That was in a chat with Claude, which suggested the wrong worlds and the name. Claude also looked for studies and for projects that do something close, with its own web search, [Perplexity](https://www.perplexity.ai) and [Firecrawl](https://www.firecrawl.dev).
-- **The code:** [Claude Code](https://claude.com/product/claude-code) wrote it, and also the tests, the translations and this file.
-- **Testing:** Kerim tried it out and found bugs. For example, the camera took a white shirt for the page, it couldn't read handwriting from the side, new writing didn't show up by itself, and the code to scan opened a new chat instead of the camera. Claude Code then fixed them.
+- **The idea:** I formulated the ideas of a phone leans next to your homework, and a whiteboard on your computer shows what your answers would look like to enhance the experience of studying by seeing what you did wrong, based it on a Japanese study: "Error-based Simulation in Dynamics and Its Evaluation in Junior High School by Takahito Tomoto", Isao Imai, Tomoya Horiguchi and Tsukasa Hirashima (2011) . Used AI agents for research looking for similar projects using [Perplexity](https://www.perplexity.ai) and [Firecrawl](https://www.firecrawl.dev).
+- **The code:** Used [Claude Code](https://claude.com/product/claude-code) to write code in typescript and also the tests, and translations.
+- **Testing:** I tested, found bugs and fixed them. For example, the camera took a white shirt for the page, it couldn't read handwriting from the side, new writing didn't show up by itself, and the code to scan opened a new chat instead of the camera. Used Claude agents to debug.
 - **In the app:** Claude reads your page, looks for the mistake, decides what to draw, makes up the next problem and plays the friend. What it's told is in [`prompt.ts`](src/claude/prompt.ts). Claude.ai also turns its words into a voice, and your voice into words. The five worlds on the start screen are answers that were saved. On claude.ai, only **Let me explain it** asks Claude there, and on your own computer nothing does.
 
 Claude can be wrong. That's why [ordinary code does the math a second time](src/board/second-look.ts), and why the board shows how it read your line, so you can correct it.
