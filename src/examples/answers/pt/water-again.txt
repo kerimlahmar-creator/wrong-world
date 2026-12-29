@@ -1,0 +1,8 @@
+<title>Tente uma parecida</title>
+<write>O magnésio queima com uma luz branca forte e vira $MgO$.</write>
+<ask>Qual equação está balanceada (balanced)?
+<choice say="Conte o oxigênio. Entram dois e sai um, então um átomo sumiu de novo.">$Mg + O_2 \to MgO$</choice>
+<choice say="Agora o oxigênio está certo. Mas entra um magnésio e saem dois.">$Mg + O_2 \to 2MgO$</choice>
+<choice right="yes" say="Isso. Dois de magnésio e dois de oxigênio, antes e depois.">$2Mg + O_2 \to 2MgO$</choice>
+</ask>
+<say>Nada sumiu e nada surgiu do nada. Balancear é só isso.</say>

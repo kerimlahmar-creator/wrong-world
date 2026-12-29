@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Wrong World whiteboard</title>
+    <meta name="claude:search" content="A whiteboard for homework help. A student shows their page with a camera, a phone or a photo, and their own handwriting lifts off the paper onto the board. An essay or a program can be typed or pasted. A teacher then talks and draws right between the lines: what the world would look like if their answer were true, next to what really happens. It asks, waits, and lets the student drag, pick, write and draw. It opens with five little worlds to visit, from physics, algebra, chemistry, English and calculus. A homework checker, AI tutor and drawing board in one." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 130 130' fill='none' stroke-width='9'%3E%3Ccircle cx='50' cy='50' r='40' fill='%232f7de1'/%3E%3Cpath fill='%2323a05a' d='M33 17C27 20 20 28 17 35C20 40 26 40 29 45C31 49 36 49 38 53C39 57 36 60 38 66C41 74 44 82 48 84C52 79 54 74 59 69C63 64 63 58 57 55C52 52 48 51 45 48C42 45 46 41 50 39C55 36 59 31 56 26C53 21 47 23 44 19C42 15 37 15 33 17ZM72 21C69 26 71 31 76 33C80 36 77 41 79 46C81 51 86 53 89 50C90 40 84 28 72 21Z'/%3E%3Ccircle cx='50' cy='50' r='40' stroke='%2322282a'/%3E%3Cpath stroke='%23d92f2b' stroke-width='11' stroke-linecap='round' d='M74 -2C40 -14 -6 8 -9 48C-12 92 34 116 70 106C104 96 118 56 100 24C90 6 66 -8 34 -1'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main id="room">
+      <header>
+        <!-- The o is the world, with the red ring a teacher draws around a mistake. -->
+        <h1 aria-label="Wrong World"><span aria-hidden="true">Wrong W<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="sea" /><path class="land" d="M 33 17 C 27 20 20 28 17 35 C 20 40 26 40 29 45 C 31 49 36 49 38 53 C 39 57 36 60 38 66 C 41 74 44 82 48 84 C 52 79 54 74 59 69 C 63 64 63 58 57 55 C 52 52 48 51 45 48 C 42 45 46 41 50 39 C 55 36 59 31 56 26 C 53 21 47 23 44 19 C 42 15 37 15 33 17 Z M 72 21 C 69 26 71 31 76 33 C 80 36 77 41 79 46 C 81 51 86 53 89 50 C 90 40 84 28 72 21 Z" /><circle cx="50" cy="50" r="40" class="edge" /><path class="ring" d="M 78 4 C 44 -14 -4 6 -8 48 C -12 92 34 116 70 106 C 108 95 122 50 102 18 C 88 -4 56 -20 20 -14" /></svg>rld</span></h1>
+        <div id="tools" data-for="">
+          <label id="camera-choice" for="cameras" hidden><span>Camera</span> <select id="cameras"></select></label>
+          <button id="turn" type="button">Turn</button>
+          <button id="watch" type="button" aria-pressed="false" aria-label="Watch me work">Watch<span> me work</span></button>
+          <button id="paper" type="button" aria-pressed="false" aria-label="Show photo"><span>Show </span>photo</button>
+          <button id="edit" type="button" hidden>Edit</button>
+          <button id="other-page" type="button">New page</button>
+        </div>
+        <select id="language" aria-label="Language" translate="no"></select>
+      </header>
+
+      <div id="surface" tabindex="0" role="region" aria-label="Whiteboard" data-page="empty">
+        <!-- The student's writing. The lesson goes in between its two halves. -->
+        <div id="above" class="work" role="group" aria-label="Your writing"></div>
+        <div id="lesson" role="log" aria-label="Lesson"></div>
+        <div id="below" class="work" role="group" aria-label="The rest of your writing"></div>
+
+        <section id="start" aria-label="Start">
+          <div id="hello">
+            <h2 id="headline">Somewhere, your answer is right.</h2>
+            <p>Show me your homework. I’ll draw you that world, and you’ll see what to fix.</p>
+            <div id="ways">
+              <button id="use-camera" type="button" class="main">Use a camera</button>
+              <button id="use-phone" type="button" hidden>Use my phone</button>
+              <button id="use-file" type="button">Choose a photo</button>
+              <button id="type" type="button">Type it</button>
+              <input id="file" type="file" accept="image/*" hidden />
+            </div>
+          </div>
+          <div id="worlds" role="group" aria-label="Example worlds">
+            <div id="classes" role="group" aria-label="Worlds"><button id="your-worlds" type="button" class="class" hidden>Your worlds</button><p id="invite"></p></div>
+            <div id="slip"></div>
+            <div id="scene"></div>
+            <p id="if">If this were right, <span id="then" aria-live="polite"></span></p>
+            <button id="visit" type="button">Visit this world</button>
+            <div id="been" role="region" aria-label="Worlds you’ve been to" hidden></div>
+          </div>
+        </section>
+
+        <section id="link" aria-label="Connect a phone">
+          <div>
+            <!-- An iPhone can be the camera of a Mac, without a code and without signing in (camera.ts). -->
+            <div id="iphone">
+              <h2>Lock your iPhone, and put it next to your Mac</h2>
+              <p>Then your Mac can use its camera, and you don’t have to sign in on it. Both need Wi-Fi and Bluetooth on, and the same Apple account.</p>
+            </div>
+            <div id="scan">
+              <div id="code"></div>
+              <h2>Scan this with your phone</h2>
+              <p>This works with any phone, but Claude asks you to sign in on it.</p>
+            </div>
+            <p id="android">Some Android phones can do it without signing in. Connect yours with a USB cable, and pick Webcam in its USB settings.</p>
+            <div>
+              <button id="look-again" type="button">Look again</button>
+              <button id="cancel-link" type="button">Cancel</button>
+            </div>
+          </div>
+          <div>
+            <h2>Then set it up like this</h2>
+            <div class="setup-drawing"></div>
+            <ol class="setup-steps">
+              <li><b>Lean it on something</b> <span>Almost straight, against a few books or a cup, a pencil’s length from your page. The back camera looks at the page.</span></li>
+              <li><b>Get all four corners in</b> <span>Your computer shows what the phone sees. Slide it back until the whole page fits.</span></li>
+              <li><b>Let go, and wait for green</b> <span>Green means I can read your page. Until then, I tell you what to change.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- What the camera sees, and a sign that says if the page can be read (aim.ts). The student can also drag four dots onto the corners of their page. -->
+        <div id="aim">
+          <div id="frame"><canvas id="camera-picture" role="img" aria-label="What the camera sees"></canvas></div>
+          <div id="beside">
+            <div id="sign" class="sign" role="status"></div>
+            <div id="sign-offers"></div>
+            <div class="setup-drawing"></div>
+            <!-- Only for an iPhone that's the camera of a Mac. Its picture can't show the page from so close before it's zoomed out, and a page can't do that by itself. -->
+            <ol class="setup-steps">
+              <li><b>Lean it on something</b> <span>Lock it, and stand it almost straight up, about a pencil’s length from your page.</span></li>
+              <li><b>Zoom out to 0.5× <svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="2" width="21" height="16" rx="4.5"/><path d="M25 8.2 32 3.6V16.4L25 11.8Z"/></svg></b> <span>Click the camera at the top of your Mac’s screen. Point at the small picture there, and drag the zoom. If there’s no zoom, turn off Center Stage.</span></li>
+              <li><b>Let go, and wait for green</b></li>
+            </ol>
+            <button id="other-phone" type="button">Use another phone</button>
+          </div>
+        </div>
+
+        <div id="card" hidden>
+          <p>I read this as</p>
+          <div id="card-text"></div>
+          <button id="show-world" type="button" hidden>Show me this world</button>
+          <button id="misread" type="button">That’s not what it says</button>
+        </div>
+
+        <div id="marker" aria-hidden="true" hidden>
+          <svg width="80" height="100" viewBox="-6 -94 80 100">
+            <g transform="rotate(37)">
+              <path d="M-2.4 0H2.4L4.6 -9H-4.6Z" fill="currentColor" />
+              <path d="M-6.5 -9H6.5L8.5 -20H-8.5Z" fill="#cfd5d6" />
+              <rect x="-9" y="-92" width="18" height="72" rx="4" fill="#fff" stroke="#aab3b5" />
+              <path d="M-9 -78V-88a4 4 0 0 1 4 -4H5a4 4 0 0 1 4 4V-78Z" fill="currentColor" />
+              <rect x="-9" y="-50" width="18" height="18" fill="currentColor" />
+              <rect x="-5.5" y="-90" width="2.6" height="68" fill="#fff" opacity=".5" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="ledge">
+        <!-- What the teacher says, like the captions of a film. -->
+        <div id="strip">
+          <button id="corner" type="button" aria-label="Mark the corners" title="Mark the corners" hidden></button>
+          <div id="words">
+            <div id="said" role="log" aria-label="What the teacher says" tabindex="0"></div>
+            <p id="waiting" hidden><span id="waiting-text" role="status"></span> <span id="seconds" aria-hidden="true"></span></p>
+          </div>
+          <div id="offers"></div>
+          <button id="go-on" type="button" class="main" hidden>Go on</button>
+          <button id="stop" type="button" hidden>Stop</button>
+          <button id="voice" type="button" aria-pressed="false" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor" />
+              <path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />
+              <path class="cross" d="M16 9.5l5 5M21 9.5l-5 5" />
+            </svg>
+            <span>Voice</span>
+          </button>
+        </div>
+
+        <div id="tray">
+          <button id="check" type="button" class="pen red">Check my work</button>
+          <button id="explain" type="button" class="pen blue">Explain it</button>
+          <button id="answer" type="button" class="pen green"><span>Show the right answer</span><span hidden>Show another way</span></button>
+          <button id="mine" type="button" class="pen purple" aria-pressed="false">My marker</button>
+          <form id="ask">
+            <input id="question" type="text" autocomplete="off" maxlength="600" aria-label="Ask anything, or say what to draw" placeholder="Ask anything, or say what to draw" />
+            <button id="mic" type="button" aria-pressed="false" aria-label="Talk instead of typing" title="Talk instead of typing" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg>
+            </button>
+            <button id="send">Ask</button>
+          </form>
+          <button id="wipe" type="button">Wipe</button>
+        </div>
+      </div>
+
+      <dialog id="typing" aria-labelledby="typing-title">
+        <form id="typing-form">
+          <h2 id="typing-title">Type or paste your work</h2>
+          <p>An essay, a program, or math like x^2 + 9. If there’s a question, put it first.</p>
+          <textarea id="typed" rows="12" autocomplete="off" spellcheck="false" aria-label="Your work" aria-describedby="typing-note"></textarea>
+          <p id="typing-note" role="status" hidden>That’s too much for one page. Take about 500 words of it.</p>
+          <button class="main">Put it on the board</button>
+          <button id="typing-close" type="button">Close</button>
+        </form>
+      </dialog>
+
+      <dialog id="correction" aria-labelledby="correction-title">
+        <div>
+          <div id="correction-picture"></div>
+          <div>
+            <h2 id="correction-title">Write your correction</h2>
+            <p>Hand it in, or keep it for the next test. Leave a box empty, and you get lines to write on by hand.</p>
+            <label for="correction-why">What went wrong, in your own words</label>
+            <textarea id="correction-why" rows="4" maxlength="500" autocomplete="off"></textarea>
+            <label for="correction-right">The right way</label>
+            <textarea id="correction-right" rows="3" maxlength="300" autocomplete="off"></textarea>
+            <p id="correction-note" role="status"></p>
+            <button id="correction-save" type="button" class="main">Save the sheet</button>
+            <button id="correction-close" type="button">Close</button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog id="friend" aria-labelledby="friend-title">
+        <div>
+          <div id="friend-picture"></div>
+          <div>
+            <h2 id="friend-title">Can a friend find your mistake?</h2>
+            <p>Send them this picture, or hang it up in class. The answer is at the bottom, upside down.</p>
+            <p id="friend-note"></p>
+            <button id="friend-save" type="button" class="main">Save the picture</button>
+            <button id="friend-close" type="button">Close</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <main id="phone-view" hidden>
+      <div id="phone-setup">
+        <h1>This phone is the camera</h1>
+        <p>Turn it on here first. Then set up your phone like this:</p>
+        <div class="setup-drawing"></div>
+        <ol class="setup-steps">
+          <li><b>Lean it on something</b> <span>Almost straight, against a few books or a cup, a pencil’s length from your page. The back camera looks at the page.</span></li>
+          <li><b>Get all four corners in</b> <span>Your computer shows what the phone sees. Slide it back until the whole page fits.</span></li>
+          <li><b>Let go, and wait for green</b> <span>Green means I can read your page. Until then, I tell you what to change.</span></li>
+        </ol>
+      </div>
+      <canvas id="phone-photo"></canvas>
+      <div id="phone-panel">
+        <div id="phone-sign" class="sign" role="status"></div>
+        <p id="phone-note" role="status"></p>
+        <button id="phone-start" type="button" class="main">Turn on the camera</button>
+        <button id="phone-snap" type="button" hidden>Take a photo and send it</button>
+        <input id="phone-file" type="file" accept="image/*" capture="environment" hidden />
+      </div>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

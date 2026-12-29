@@ -1,0 +1,11 @@
+<say at="257,374,323,420">A parte de dentro é dois x, então um dois sai na frente.</say>
+<fix box="257,374,323,420">2\cos</fix>
+<say at="315,467,426,502">O mesmo dois entra aqui, e o cosseno de zero é um.</say>
+<fix box="313,465,428,505">2\cos 0</fix>
+<fix box="493,464,505,500">2</fix>
+<graph title="Inclinação 2 no zero" color="green" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin(2*x)" color="blue">$\sin(2x)$</curve>
+<curve f="2*x" color="green">inclinação 2</curve>
+<point x="0" y="0" color="black"></point>
+</graph>
+<say>Você sempre pode conferir uma inclinação (slope) assim. Perto desse ponto, a reta e a curva têm que ficar uma em cima da outra.</say>

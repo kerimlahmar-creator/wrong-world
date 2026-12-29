@@ -1,0 +1,39 @@
+<read box="143,288,477,340" is="wrong">H_2 + O_2 \to H_2O</read>
+<read box="150,371,612,429" is="right">H: 2 before, 2 after</read>
+<read box="142,456,516,506" is="carried">so it is balanced</read>
+<say at="150,371,612,429">Đếm nguyên tử (atom) là cách kiểm tra đúng, và hiđro của em ổn rồi.</say>
+<mark box="395,289,475,337"/>
+<world class="Chemistry" idea="every atom that goes in has to come out">atoms just vanish</world>
+<say at="395,289,475,337">Giờ đốt nó lên, và đếm cả oxi nữa.</say>
+<sketch title="Trước khi cháy" width="400" height="120">
+<circle cx="60" cy="62" r="21" color="gray" fill="gray"/>
+<circle cx="100" cy="62" r="21" color="gray" fill="gray"/>
+<text x="60" y="68" text-anchor="middle">H</text>
+<text x="100" y="68" text-anchor="middle">H</text>
+<text x="165" y="68" text-anchor="middle">+</text>
+<circle cx="240" cy="62" r="31" color="blue" fill="blue"/>
+<circle cx="300" cy="62" r="31" color="blue" fill="blue"/>
+<text x="240" y="68" text-anchor="middle">O</text>
+<text x="300" y="68" text-anchor="middle">O</text>
+</sketch>
+<ask>Hai nguyên tử oxi đi vào. Phải có mấy nguyên tử đi ra?
+<choice right="yes" say="Đúng. Lửa chỉ xếp lại các nguyên tử. Nó không xóa được cái nào.">2</choice>
+<choice say="Vậy là một nguyên tử mất luôn. Nó đi đâu được chứ?">1</choice>
+</ask>
+<sketch title="Cháy xong, ở thế giới của em" color="red" width="400" height="130" seconds="4">
+<circle cx="80" cy="50" r="31" color="blue" fill="blue"/>
+<circle cx="42" cy="84" r="21" color="gray" fill="gray"/>
+<circle cx="118" cy="84" r="21" color="gray" fill="gray"/>
+<text x="80" y="54" text-anchor="middle">O</text>
+<text x="40" y="91" text-anchor="middle">H</text>
+<text x="120" y="91" text-anchor="middle">H</text>
+<g move="min(45*t, 120), 0-min(3*t^2, 14)"><circle cx="210" cy="66" r="31" color="red" dashed="yes"/><text x="210" y="72" text-anchor="middle" color="red">O?</text></g>
+</sketch>
+<say>Nước của em chỉ có chỗ cho một cái. Trong thế giới của em, cái còn lại cứ thế biến mất.</say>
+<ask>Làm sao đưa cả nguyên tử oxi đó vào nước?
+<choice say="Đó là hiđro peroxit, tức oxi già. Người ta dùng nó tẩy tóc, chứ không ai uống.">viết $H_2O_2$</choice>
+<choice right="yes" say="Đúng. Vậy mỗi oxi có một phân tử nước riêng.">tạo hai phân tử nước</choice>
+<choice say="Oxi trong không khí luôn đi theo cặp, nên em không lấy riêng một cái được.">chỉ dùng một $O$</choice>
+</ask>
+<fix box="395,289,475,337">2H_2O</fix>
+<say>Giờ cả hai oxi đều có chỗ. Nhưng đếm lại hiđro xem. Bên trái phải đổi gì?</say>

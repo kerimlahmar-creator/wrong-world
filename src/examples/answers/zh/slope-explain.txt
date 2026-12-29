@@ -1,0 +1,14 @@
+<title>把波压窄，它就变陡</title>
+<slider name="k" from="1" to="4" value="1" step="1">$k$</slider>
+<graph title="$\sin(kx)$ 和它在零处的斜率" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin([k]*x)" color="blue">$\sin(kx)$</curve>
+<curve f="[k]*x" color="green" dashed="yes">斜率 [k]</curve>
+</graph>
+<ask slider="k" from="3" to="4">把 $k$ 调大。波形和它的斜率 (slope) 会怎样？</ask>
+<say>波用更短的距离爬同样的高度。所以你压窄多少倍，斜率就增大多少倍。</say>
+<math>\frac{d}{dx}\sin(kx) = k\cos(kx)</math>
+<ask>那 $\sin(5x)$ 的导数 (derivative) 是什么？
+<choice say="那就成了没被压过的波。五必须提到前面来。">$\cos(5x)$</choice>
+<choice say="五在里面也要保留。压窄的波还是窄的。">$5\cos x$</choice>
+<choice right="yes" say="对。前面有，里面也还在。">$5\cos(5x)$</choice>
+</ask>

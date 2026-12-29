@@ -1,0 +1,8 @@
+<title>Prueba uno parecido</title>
+<write>Un bloque está en una rampa inclinada $\theta$. ¿Con cuánta fuerza lo empuja la rampa?</write>
+<ask>La fuerza normal (normal force) $N$ es…
+<choice say="Pruébalo en plano. Da cero, así que el piso no sostendría nada el bloque.">$mg\sin\theta$</choice>
+<choice right="yes" say="Sí. En plano es todo su peso, y en un acantilado no es nada.">$mg\cos\theta$</choice>
+<choice say="En plano funciona. Pero a un bloque que cae junto a un acantilado, este no lo empuja nada.">$mg$</choice>
+</ask>
+<say>Si dudas, prueba en plano y luego en un acantilado. Solo una respuesta pasa las dos.</say>

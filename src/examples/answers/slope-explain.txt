@@ -1,0 +1,14 @@
+<title>Squeeze a wave, and it gets steeper</title>
+<slider name="k" from="1" to="4" value="1" step="1">$k$</slider>
+<graph title="$\sin(kx)$ and its slope at zero" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin([k]*x)" color="blue">$\sin(kx)$</curve>
+<curve f="[k]*x" color="green" dashed="yes">slope [k]</curve>
+</graph>
+<ask slider="k" from="3" to="4">Make $k$ bigger. What happens to the wave, and to its slope?</ask>
+<say>The wave does the same climb in less space. So its slope grows by exactly as much as you squeeze it.</say>
+<math>\frac{d}{dx}\sin(kx) = k\cos(kx)</math>
+<ask>So what's the derivative of $\sin(5x)$?
+<choice say="That would be a wave nobody squeezed. The five has to come out in front.">$\cos(5x)$</choice>
+<choice say="The five also stays inside. Squeezed waves stay squeezed.">$5\cos x$</choice>
+<choice right="yes" say="Yes. Out in front, and still inside.">$5\cos(5x)$</choice>
+</ask>

@@ -1,0 +1,11 @@
+<say at="257,374,323,420">The inside is two x, so a two comes out in front.</say>
+<fix box="257,374,323,420">2\cos</fix>
+<say at="315,467,426,502">The same two goes in here, and cosine of zero is one.</say>
+<fix box="313,465,428,505">2\cos 0</fix>
+<fix box="493,464,505,500">2</fix>
+<graph title="Slope 2 at zero" color="green" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin(2*x)" color="blue">$\sin(2x)$</curve>
+<curve f="2*x" color="green">slope 2</curve>
+<point x="0" y="0" color="black"></point>
+</graph>
+<say>You can always check a slope this way. Close to that point, the line and the curve should lie on top of each other.</say>

@@ -1,0 +1,39 @@
+<read box="143,288,477,340" is="wrong">H_2 + O_2 \to H_2O</read>
+<read box="150,371,612,429" is="right">H: 2 before, 2 after</read>
+<read box="142,456,516,506" is="carried">so it is balanced</read>
+<say at="150,371,612,429">Contar átomos (atoms) es la prueba correcta, y tu hidrógeno (hydrogen) está bien.</say>
+<mark box="395,289,475,337"/>
+<world class="Chemistry" idea="every atom that goes in has to come out">atoms just vanish</world>
+<say at="395,289,475,337">Ahora vamos a quemarlo y a contar también el oxígeno.</say>
+<sketch title="Antes del fuego" width="400" height="120">
+<circle cx="60" cy="62" r="21" color="gray" fill="gray"/>
+<circle cx="100" cy="62" r="21" color="gray" fill="gray"/>
+<text x="60" y="68" text-anchor="middle">H</text>
+<text x="100" y="68" text-anchor="middle">H</text>
+<text x="165" y="68" text-anchor="middle">+</text>
+<circle cx="240" cy="62" r="31" color="blue" fill="blue"/>
+<circle cx="300" cy="62" r="31" color="blue" fill="blue"/>
+<text x="240" y="68" text-anchor="middle">O</text>
+<text x="300" y="68" text-anchor="middle">O</text>
+</sketch>
+<ask>Entran dos átomos de oxígeno. ¿Cuántos tienen que salir?
+<choice right="yes" say="Sí. El fuego solo mueve los átomos. No puede desaparecer ninguno.">2</choice>
+<choice say="Entonces un átomo se perdería para siempre. ¿A dónde iría?">1</choice>
+</ask>
+<sketch title="Después del fuego, en tu mundo" color="red" width="400" height="130" seconds="4">
+<circle cx="80" cy="50" r="31" color="blue" fill="blue"/>
+<circle cx="42" cy="84" r="21" color="gray" fill="gray"/>
+<circle cx="118" cy="84" r="21" color="gray" fill="gray"/>
+<text x="80" y="54" text-anchor="middle">O</text>
+<text x="40" y="91" text-anchor="middle">H</text>
+<text x="120" y="91" text-anchor="middle">H</text>
+<g move="min(45*t, 120), 0-min(3*t^2, 14)"><circle cx="210" cy="66" r="31" color="red" dashed="yes"/><text x="210" y="72" text-anchor="middle" color="red">O?</text></g>
+</sketch>
+<say>En tu agua solo cabe uno. En tu mundo, el otro simplemente desaparece.</say>
+<ask>¿Cómo metes también ese oxígeno en agua?
+<choice say="Eso es agua oxigenada. Sirve para decolorar el pelo, pero nadie la toma.">escribir $H_2O_2$</choice>
+<choice right="yes" say="Sí. Así cada oxígeno tiene su propia agua.">hacer dos aguas</choice>
+<choice say="El oxígeno del aire siempre viene en pares, así que no puedes tomar solo uno.">usar un solo $O$</choice>
+</ask>
+<fix box="395,289,475,337">2H_2O</fix>
+<say>Ahora los dos oxígenos tienen lugar. Pero cuenta otra vez el hidrógeno. ¿Qué tiene que cambiar a la izquierda?</say>

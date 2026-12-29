@@ -1,0 +1,40 @@
+<read box="140,294,586,429" is="wrong">Running down the hallway, my backpack fell off my shoulder.</read>
+<say at="143,297,583,338">开头不错，一下子就把我们带进了动作里。</say>
+<mark box="151,343,357,379"/>
+<world class="English" idea="the first thing after the comma is the one who does it">the backpack is the one running</world>
+<say at="151,343,357,379">现在我完全按你句子的意思来画。</say>
+<sketch title="Running down the hallway" width="400" height="156">
+<line x1="8" y1="146" x2="392" y2="146"/>
+<rect x="16" y="16" width="46" height="128"/>
+<rect x="62" y="16" width="46" height="128"/>
+<rect x="292" y="16" width="46" height="128"/>
+<rect x="338" y="16" width="46" height="128"/>
+<circle cx="154" cy="80" r="28" dashed="yes"/>
+<text x="154" y="87" text-anchor="middle">?</text>
+<text x="234" y="64" text-anchor="middle">在跑</text>
+<arrow x1="194" y1="80" x2="276" y2="80"/>
+</sketch>
+<ask>在你的句子里，是谁在跑？
+<choice say="你想说的是自己。但看看逗号后面紧跟着什么。">我</choice>
+<choice right="yes" say="对。开头部分会抓住逗号后面的第一个东西。看好了。">我的书包</choice>
+</ask>
+<sketch title="你的世界" color="red" width="400" height="156" seconds="4">
+<line x1="8" y1="146" x2="392" y2="146"/>
+<rect x="16" y="16" width="46" height="128"/>
+<rect x="62" y="16" width="46" height="128"/>
+<rect x="292" y="16" width="46" height="128"/>
+<rect x="338" y="16" width="46" height="128"/>
+<g move="min(38*t, 105), 0-5*max(sin(9*t), 0-sin(9*t))">
+<path d="M 134 46 Q 153 14 172 46" color="red"/>
+<rect x="122" y="44" width="62" height="70" rx="16" color="red" fill="red"/>
+<rect x="135" y="78" width="36" height="26" rx="6" color="red"/>
+</g>
+</sketch>
+<say>看，它自己跑起来了。在你的世界里，跑步的是书包，你根本不在走廊里。</say>
+<ask>那逗号后面必须紧跟着谁？
+<choice right="yes" say="对。把跑的人放在前面。">正在跑的人</choice>
+<choice say="那逗号后面的第一个还是书包，跑的还是它。">还是我的书包</choice>
+<choice say="问题不在逗号。去掉它，跑的照样是书包。">谁都不用，去掉逗号</choice>
+</ask>
+<fix box="151,343,357,379">I</fix>
+<say>现在跑的人是你了。在纸上把句子写完：你发现书包怎么了？</say>

@@ -1,0 +1,8 @@
+<title>Tente uma parecida</title>
+<write>Um bloco está numa rampa inclinada de $\theta$. Com que força a rampa empurra o bloco de volta?</write>
+<ask>A força normal (normal force) $N$ é…
+<choice say="Teste no chão plano. Isso dá zero, então o chão não estaria segurando o bloco.">$mg\sin\theta$</choice>
+<choice right="yes" say="Isso. No chão plano é o peso inteiro, e num paredão é zero.">$mg\cos\theta$</choice>
+<choice say="Funciona no chão plano. Mas um bloco caindo ao lado de um paredão não é empurrado por ele.">$mg$</choice>
+</ask>
+<say>Quando tiver dúvida, teste no chão plano e depois num paredão. Só uma resposta passa nos dois.</say>

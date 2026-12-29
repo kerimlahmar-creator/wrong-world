@@ -1,0 +1,19 @@
+<title>Lực kéo của trọng lực đi đâu</title>
+<slider name="steep" from="0" to="80" value="30" step="1" unit="°">độ dốc</slider>
+<sketch title="Một lực, hai phần" width="400" height="300">
+<g transform="rotate([steep] 200 150)"><line x1="60" y1="170" x2="340" y2="170"/><rect x="172" y="130" width="56" height="40"/></g>
+<arrow x1="200" y1="150" x2="200" y2="270"/>
+<text x="212" y="288">trọng lực</text>
+<arrow x1="200" y1="150" x2="[200-120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*cos(steep*pi/180)^2]" color="gray"/>
+<text x="[190-120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[150+120*cos(steep*pi/180)^2]" text-anchor="end" color="gray">ép vào dốc</text>
+<arrow x1="200" y1="150" x2="[200+120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*sin(steep*pi/180)^2]" color="green"/>
+<text x="[214+120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[146+120*sin(steep*pi/180)^2]" color="green">dọc dốc</text>
+</sketch>
+<say>Trọng lực (gravity) kéo thẳng xuống. Cái dốc chia lực đó làm hai, và chỉ phần màu xanh lá làm khối trượt.</say>
+<ask slider="steep" from="70" to="80">Nghiêng dốc lên, gần như vách đứng. Nhìn mũi tên xanh lá.</ask>
+<say>Trên mặt ngang thì nó bằng không, còn ở vách đứng thì nó là cả trọng lực. Sin làm đúng như vậy: đi từ không đến một.</say>
+<math>\text{dọc dốc} = mg\sin\theta</math>
+<ask>Vậy $mg\cos\theta$ cho em biết gì?
+<choice right="yes" say="Đúng, đó là mũi tên xám. Em sẽ cần nó ngay khi có ma sát.">lực ép vào dốc</choice>
+<choice say="Đó là mũi tên đen, m nhân g. Nó không đổi, dù em nghiêng dốc thế nào.">khối nặng bao nhiêu</choice>
+</ask>

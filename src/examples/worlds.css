@@ -1,0 +1,38 @@
+/* The figures on the front page: thin lines, and one color for each world. */
+#scene figure { margin: 0; }
+#scene figcaption { font-size: clamp(16px, 1.15vw, 21px); line-height: 1.4; }
+#scene figcaption b { margin-right: 0.4em; font-weight: 700; }
+/* As big as it can be, so everything still fits between the header and the tray. */
+#scene svg { display: block; width: 100%; aspect-ratio: 400 / 218; max-height: max(120px, 100dvh - 362px - 2 * var(--say) - var(--tool)); fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#scene text { fill: var(--ink); stroke: none; font-size: 16px; font-weight: 500; text-anchor: middle; }
+#scene text.big { font-size: 21px; }
+.yours { --mark: var(--red); }
+.real { --mark: var(--green); }
+#scene b { color: var(--mark); }
+#scene .mark { stroke: var(--mark); }
+#scene text.mark { fill: var(--mark); stroke: none; font-weight: 600; }
+#scene .shade:not(text) { fill: #22282a0f; }
+#scene .mark.shade:not(text) { fill: color-mix(in srgb, var(--mark) 13%, #fefefe); }
+#scene .light { stroke: #b9c2c5; stroke-width: 1.5; }
+#scene .dashed { stroke-dasharray: 5 6; }
+/* Where the block was a second ago. */
+#scene .before { stroke-width: 1.5; opacity: 0.38; }
+#scene .dot { fill: var(--ink); stroke: none; }
+#scene .H { fill: #eceff0; stroke: #8a969a; stroke-width: 1.5; }
+#scene .O { fill: #a9bfd8; stroke: #54718f; stroke-width: 1.5; }
+/* How they end, for people who don't want things to move. */
+.slides { translate: 243px; }
+.vanishes { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slides { animation: slides 4.4s infinite; }
+  .vanishes { animation: vanishes 4.4s infinite; }
+  .travels { animation: 9s linear infinite; }
+}
+/* This curve is exactly t squared, so the block speeds up as the equation says. */
+@keyframes slides {
+  0% { translate: 0; opacity: 1; animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+  68%, 90% { translate: 243px; opacity: 1; }
+  97%, 100% { translate: 243px; opacity: 0; }
+}
+@keyframes vanishes { 0%, 25% { opacity: 1; } 55%, 100% { opacity: 0; } }

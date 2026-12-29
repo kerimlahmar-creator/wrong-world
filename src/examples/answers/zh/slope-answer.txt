@@ -1,0 +1,11 @@
+<say at="257,374,323,420">里面是二 x，所以前面要乘一个二。</say>
+<fix box="257,374,323,420">2\cos</fix>
+<say at="315,467,426,502">这里也要放同一个二，而零的余弦是一。</say>
+<fix box="313,465,428,505">2\cos 0</fix>
+<fix box="493,464,505,500">2</fix>
+<graph title="零处斜率为 2" color="green" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin(2*x)" color="blue">$\sin(2x)$</curve>
+<curve f="2*x" color="green">斜率 2</curve>
+<point x="0" y="0" color="black"></point>
+</graph>
+<say>斜率 (slope) 都可以这样检查。在那个点附近，直线和曲线应该重合在一起。</say>

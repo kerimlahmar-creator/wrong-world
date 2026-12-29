@@ -1,0 +1,22 @@
+<title>Đổi số lượng, đừng đổi chất</title>
+<sketch title="$2H_2O$ là hai phân tử nước" width="400" height="130">
+<circle cx="100" cy="50" r="31" color="blue" fill="blue"/>
+<circle cx="62" cy="84" r="21" color="gray" fill="gray"/>
+<circle cx="138" cy="84" r="21" color="gray" fill="gray"/>
+<text x="100" y="54" text-anchor="middle">O</text>
+<text x="60" y="91" text-anchor="middle">H</text>
+<text x="140" y="91" text-anchor="middle">H</text>
+<circle cx="290" cy="50" r="31" color="blue" fill="blue"/>
+<circle cx="252" cy="84" r="21" color="gray" fill="gray"/>
+<circle cx="328" cy="84" r="21" color="gray" fill="gray"/>
+<text x="290" y="54" text-anchor="middle">O</text>
+<text x="250" y="91" text-anchor="middle">H</text>
+<text x="330" y="91" text-anchor="middle">H</text>
+</sketch>
+<say>Số lớn đằng trước cho biết có bao nhiêu phân tử (molecule). Số nhỏ cho biết mỗi phân tử gồm những gì.</say>
+<write>Số nhỏ thì cấm đụng. Đổi một số là thành chất khác.</write>
+<ask>Hai phân tử nước cần bốn nguyên tử H. Vậy là mấy $H_2$?
+<choice say="Bốn cái sẽ mang đến tám nguyên tử, vì mỗi cái đã có sẵn hai.">4</choice>
+<choice right="yes" say="Đúng. Hai phân tử, mỗi phân tử hai nguyên tử.">2</choice>
+<choice say="Một cái mang đến hai nguyên tử, chỉ đủ cho một phân tử nước.">1</choice>
+</ask>

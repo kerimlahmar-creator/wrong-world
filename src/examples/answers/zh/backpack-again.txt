@@ -1,0 +1,11 @@
+<title>做一道类似的</title>
+<write>After eating lunch, the bell rang.</write>
+<ask>这个句子里，是谁吃了午饭？
+<choice say="按理说是他们。但看看逗号后面的第一个东西。">学生们</choice>
+<choice right="yes" say="对。紧跟在逗号后面的是铃，所以吃午饭的成了铃。">铃</choice>
+</ask>
+<ask>开头可以怎么改？
+<choice right="yes" say="对。现在有人吃这顿饭了。">After we ate lunch,</choice>
+<choice say="这样还是没说谁在吃，这活儿又落到铃头上了。">After eating our lunch,</choice>
+</ask>
+<say>先问是谁在做这个动作，再看逗号后面紧跟着谁。这类句子大多这样就能查出来。</say>

@@ -1,0 +1,8 @@
+<title>做一道类似的</title>
+<write>一个木块放在倾角为 $\theta$ 的斜面 (ramp) 上。斜面对它的支持力有多大？</write>
+<ask>支持力 (normal force) $N$ 是…
+<choice say="放到平地上试试。算出来是零，地面就完全托不住木块了。">$mg\sin\theta$</choice>
+<choice right="yes" say="对。在平地上它等于全部重量，在悬崖边就是零。">$mg\cos\theta$</choice>
+<choice say="在平地上说得通。但贴着悬崖往下掉的木块，崖壁根本没推它。">$mg$</choice>
+</ask>
+<say>拿不准的时候，先试平地，再试悬崖。只有一个答案两关都能过。</say>

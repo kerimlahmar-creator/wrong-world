@@ -1,0 +1,14 @@
+<title>Aperte uma onda e ela fica mais íngreme</title>
+<slider name="k" from="1" to="4" value="1" step="1">$k$</slider>
+<graph title="$\sin(kx)$ e sua inclinação no zero" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin([k]*x)" color="blue">$\sin(kx)$</curve>
+<curve f="[k]*x" color="green" dashed="yes">inclinação [k]</curve>
+</graph>
+<ask slider="k" from="3" to="4">Aumente $k$. O que acontece com a onda e com a inclinação dela?</ask>
+<say>A onda sobe a mesma altura em menos espaço. Então a inclinação (slope) cresce exatamente o quanto você aperta.</say>
+<math>\frac{d}{dx}\sin(kx) = k\cos(kx)</math>
+<ask>Então qual é a derivada (derivative) de $\sin(5x)$?
+<choice say="Essa seria uma onda que ninguém apertou. O cinco tem que sair na frente.">$\cos(5x)$</choice>
+<choice say="O cinco também continua dentro. Onda apertada continua apertada.">$5\cos x$</choice>
+<choice right="yes" say="Isso. Sai na frente e continua dentro.">$5\cos(5x)$</choice>
+</ask>

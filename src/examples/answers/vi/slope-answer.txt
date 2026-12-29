@@ -1,0 +1,11 @@
+<say at="257,374,323,420">Phần bên trong là hai x, nên số hai phải ra đằng trước.</say>
+<fix box="257,374,323,420">2\cos</fix>
+<say at="315,467,426,502">Số hai đó cũng vào đây, và cos của không là một.</say>
+<fix box="313,465,428,505">2\cos 0</fix>
+<fix box="493,464,505,500">2</fix>
+<graph title="Hệ số góc 2 tại không" color="green" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin(2*x)" color="blue">$\sin(2x)$</curve>
+<curve f="2*x" color="green">hệ số góc 2</curve>
+<point x="0" y="0" color="black"></point>
+</graph>
+<say>Lúc nào em cũng có thể kiểm tra hệ số góc (slope) kiểu này. Gần điểm đó, đường thẳng và đường cong phải nằm chồng lên nhau.</say>

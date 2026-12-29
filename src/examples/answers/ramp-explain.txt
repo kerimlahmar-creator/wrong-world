@@ -1,0 +1,19 @@
+<title>Where gravity's pull goes</title>
+<slider name="steep" from="0" to="80" value="30" step="1" unit="°">steepness</slider>
+<sketch title="One pull, two parts" width="400" height="300">
+<g transform="rotate([steep] 200 150)"><line x1="60" y1="170" x2="340" y2="170"/><rect x="172" y="130" width="56" height="40"/></g>
+<arrow x1="200" y1="150" x2="200" y2="270"/>
+<text x="212" y="288">gravity</text>
+<arrow x1="200" y1="150" x2="[200-120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*cos(steep*pi/180)^2]" color="gray"/>
+<text x="[190-120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[150+120*cos(steep*pi/180)^2]" text-anchor="end" color="gray">into the ramp</text>
+<arrow x1="200" y1="150" x2="[200+120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*sin(steep*pi/180)^2]" color="green"/>
+<text x="[214+120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[146+120*sin(steep*pi/180)^2]" color="green">along the ramp</text>
+</sketch>
+<say>Gravity pulls straight down. The ramp splits that pull in two, and only the green part makes the block slide.</say>
+<ask slider="steep" from="70" to="80">Tilt the ramp up, almost to a cliff. Watch the green arrow.</ask>
+<say>On flat ground it's nothing, and on a cliff it's all of gravity. That's what sine does: it goes from zero to one.</say>
+<math>\text{along the ramp} = mg\sin\theta</math>
+<ask>Then what does $mg\cos\theta$ tell you?
+<choice right="yes" say="Yes, that's the gray arrow. You'll need it as soon as there's friction.">the push into the ramp</choice>
+<choice say="That's the black arrow, m times g. It never changes, however you tilt the ramp.">how heavy the block is</choice>
+</ask>

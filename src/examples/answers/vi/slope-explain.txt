@@ -1,0 +1,14 @@
+<title>Ép sóng lại, nó dốc hơn</title>
+<slider name="k" from="1" to="4" value="1" step="1">$k$</slider>
+<graph title="$\sin(kx)$ và hệ số góc tại không" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin([k]*x)" color="blue">$\sin(kx)$</curve>
+<curve f="[k]*x" color="green" dashed="yes">hệ số góc [k]</curve>
+</graph>
+<ask slider="k" from="3" to="4">Tăng $k$ lên. Sóng thay đổi sao, và hệ số góc (slope) của nó thì sao?</ask>
+<say>Sóng vẫn leo từng ấy độ cao trong khoảng hẹp hơn. Nên em ép nó bao nhiêu lần thì hệ số góc tăng đúng bấy nhiêu lần.</say>
+<math>\frac{d}{dx}\sin(kx) = k\cos(kx)</math>
+<ask>Vậy đạo hàm (derivative) của $\sin(5x)$ là gì?
+<choice say="Đó là của con sóng chưa bị ép. Số năm phải ra đằng trước.">$\cos(5x)$</choice>
+<choice say="Số năm cũng vẫn ở bên trong. Sóng đã ép thì vẫn bị ép.">$5\cos x$</choice>
+<choice right="yes" say="Đúng. Ra đằng trước, mà vẫn ở bên trong.">$5\cos(5x)$</choice>
+</ask>

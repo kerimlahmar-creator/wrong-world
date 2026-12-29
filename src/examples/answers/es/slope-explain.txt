@@ -1,0 +1,14 @@
+<title>Aprieta una onda y se empina más</title>
+<slider name="k" from="1" to="4" value="1" step="1">$k$</slider>
+<graph title="$\sin(kx)$ y su pendiente en cero" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin([k]*x)" color="blue">$\sin(kx)$</curve>
+<curve f="[k]*x" color="green" dashed="yes">pendiente [k]</curve>
+</graph>
+<ask slider="k" from="3" to="4">Agranda $k$. ¿Qué le pasa a la onda y a su pendiente (slope)?</ask>
+<say>La onda sube lo mismo en menos espacio. Su pendiente crece exactamente tanto como la aprietas.</say>
+<math>\frac{d}{dx}\sin(kx) = k\cos(kx)</math>
+<ask>¿Cuál es la derivada (derivative) de $\sin(5x)$?
+<choice say="Esa sería una onda que nadie apretó. El cinco tiene que salir adelante.">$\cos(5x)$</choice>
+<choice say="El cinco también se queda adentro. Una onda apretada sigue apretada.">$5\cos x$</choice>
+<choice right="yes" say="Sí. Sale adelante y sigue adentro.">$5\cos(5x)$</choice>
+</ask>

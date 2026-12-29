@@ -1,0 +1,11 @@
+<title>Làm thử bài tương tự</title>
+<write>After eating lunch, the bell rang.</write>
+<ask>Trong câu này, ai đã ăn trưa?
+<choice say="Em đoán vậy là bình thường. Nhưng nhìn vào thứ đứng ngay sau dấu phẩy xem.">các bạn học sinh</choice>
+<choice right="yes" say="Đúng. Cái chuông đứng ngay sau dấu phẩy, nên chính cái chuông đã ăn trưa.">cái chuông</choice>
+</ask>
+<ask>Có thể mở đầu câu thế nào khác?
+<choice right="yes" say="Đúng. Giờ thì có người ăn rồi.">After we ate lunch,</choice>
+<choice say="Câu này vẫn chưa nói ai đang ăn, nên cái chuông lại phải nhận việc đó.">After eating our lunch,</choice>
+</ask>
+<say>Hỏi xem ai đang làm, rồi nhìn ngay sau dấu phẩy. Cách đó bắt được hầu hết các câu kiểu này.</say>

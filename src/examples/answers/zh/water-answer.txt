@@ -1,0 +1,22 @@
+<say at="395,289,475,337">两个水分子，这样两个氧都有地方去了。</say>
+<fix box="395,289,475,337">2H_2O</fix>
+<say at="146,293,192,337">两个水分子需要四个氢原子，所以这个要拿两份。</say>
+<fix box="144,290,194,339">2H_2</fix>
+<say at="220,374,608,417">现在你数的数目也要跟着改。</say>
+<fix box="217,371,611,428">4 before, 4 after</fix>
+<sketch title="什么都不会消失" color="green" width="400" height="230">
+<circle cx="40" cy="36" r="19" color="gray" fill="gray"/>
+<circle cx="77" cy="36" r="19" color="gray" fill="gray"/>
+<circle cx="40" cy="92" r="19" color="gray" fill="gray"/>
+<circle cx="77" cy="92" r="19" color="gray" fill="gray"/>
+<circle cx="34" cy="170" r="28" color="blue" fill="blue"/>
+<circle cx="89" cy="170" r="28" color="blue" fill="blue"/>
+<arrow x1="165" y1="112" x2="230" y2="112" color="black"/>
+<circle cx="320" cy="42" r="28" color="blue" fill="blue"/>
+<circle cx="285" cy="72" r="19" color="gray" fill="gray"/>
+<circle cx="355" cy="72" r="19" color="gray" fill="gray"/>
+<circle cx="320" cy="152" r="28" color="blue" fill="blue"/>
+<circle cx="285" cy="182" r="19" color="gray" fill="gray"/>
+<circle cx="355" cy="182" r="19" color="gray" fill="gray"/>
+</sketch>
+<say>说方程式配平 (balanced) 之前，两边每一种原子都要数，不能只数第一种。</say>

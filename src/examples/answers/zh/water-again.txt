@@ -1,0 +1,8 @@
+<title>做一道类似的</title>
+<write>镁 (magnesium) 燃烧时发出耀眼的白光，变成 $MgO$。</write>
+<ask>哪个方程式是配平 (balanced) 的？
+<choice say="数一数氧。进去两个，出来一个，又有一个原子消失了。">$Mg + O_2 \to MgO$</choice>
+<choice say="氧现在没问题了。但镁进去一个，出来两个。">$Mg + O_2 \to 2MgO$</choice>
+<choice right="yes" say="对。反应前后都是两个镁、两个氧。">$2Mg + O_2 \to 2MgO$</choice>
+</ask>
+<say>没有东西消失，也没有东西凭空出现。配平就是这么回事。</say>

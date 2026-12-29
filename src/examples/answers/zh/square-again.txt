@@ -1,0 +1,8 @@
+<title>做一道类似的</title>
+<write>把 $(2x + 1)^2$ 展开 (expand)。</write>
+<ask>结果是什么？
+<choice say="把 x 代成一。三的平方是九，但这个算出来是五。">$4x^2 + 1$</choice>
+<choice say="把 x 代成一。三的平方是九，但这个算出来是七。还少一个长条。">$4x^2 + 2x + 1$</choice>
+<choice right="yes" say="对。把 x 代成一，两边都是九。">$4x^2 + 4x + 1$</choice>
+</ask>
+<say>长条永远有两个。拿不准的时候，把 x 代成一算一算。</say>

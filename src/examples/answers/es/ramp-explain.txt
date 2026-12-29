@@ -1,0 +1,19 @@
+<title>A dónde va la gravedad</title>
+<slider name="steep" from="0" to="80" value="30" step="1" unit="°">inclinación</slider>
+<sketch title="Una fuerza, dos partes" width="400" height="300">
+<g transform="rotate([steep] 200 150)"><line x1="60" y1="170" x2="340" y2="170"/><rect x="172" y="130" width="56" height="40"/></g>
+<arrow x1="200" y1="150" x2="200" y2="270"/>
+<text x="212" y="288">gravedad</text>
+<arrow x1="200" y1="150" x2="[200-120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*cos(steep*pi/180)^2]" color="gray"/>
+<text x="[190-120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[150+120*cos(steep*pi/180)^2]" text-anchor="end" color="gray">contra la rampa</text>
+<arrow x1="200" y1="150" x2="[200+120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*sin(steep*pi/180)^2]" color="green"/>
+<text x="[214+120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[146+120*sin(steep*pi/180)^2]" color="green">por la rampa</text>
+</sketch>
+<say>La gravedad jala hacia abajo. La rampa divide esa fuerza en dos, y solo la parte verde desliza el bloque.</say>
+<ask slider="steep" from="70" to="80">Inclina la rampa casi hasta un acantilado. Mira la flecha verde.</ask>
+<say>En plano no es nada, y en un acantilado es toda la gravedad. Eso hace el seno (sine): va de cero a uno.</say>
+<math>\text{por la rampa} = mg\sin\theta</math>
+<ask>Entonces, ¿qué te dice $mg\cos\theta$?
+<choice right="yes" say="Sí, es la flecha gris. La usarás apenas haya fricción (friction).">el empuje contra la rampa</choice>
+<choice say="Esa es la flecha negra, m por g. No cambia, inclines como inclines la rampa.">cuánto pesa el bloque</choice>
+</ask>

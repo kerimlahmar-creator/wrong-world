@@ -1,0 +1,19 @@
+<title>重力的拉力去哪了</title>
+<slider name="steep" from="0" to="80" value="30" step="1" unit="°">陡度</slider>
+<sketch title="一个力，分成两份" width="400" height="300">
+<g transform="rotate([steep] 200 150)"><line x1="60" y1="170" x2="340" y2="170"/><rect x="172" y="130" width="56" height="40"/></g>
+<arrow x1="200" y1="150" x2="200" y2="270"/>
+<text x="212" y="288">重力</text>
+<arrow x1="200" y1="150" x2="[200-120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*cos(steep*pi/180)^2]" color="gray"/>
+<text x="[190-120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[150+120*cos(steep*pi/180)^2]" text-anchor="end" color="gray">压向斜面</text>
+<arrow x1="200" y1="150" x2="[200+120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*sin(steep*pi/180)^2]" color="green"/>
+<text x="[214+120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[146+120*sin(steep*pi/180)^2]" color="green">沿斜面</text>
+</sketch>
+<say>重力 (gravity) 是竖直向下拉的。斜面把它分成两份，只有绿色那份让木块下滑。</say>
+<ask slider="steep" from="70" to="80">把斜面抬高，快到悬崖那么陡。注意看绿色箭头。</ask>
+<say>在平地上它是零，在悬崖上它就是全部重力。正弦 (sine) 就是这样：从零变到一。</say>
+<math>\text{沿斜面} = mg\sin\theta</math>
+<ask>那 $mg\cos\theta$ 表示什么？
+<choice right="yes" say="对，就是灰色箭头。一旦有摩擦力，你就用得上它。">压向斜面的力</choice>
+<choice say="那是黑色箭头，m 乘以 g。不管斜面怎么倾斜，它都不变。">木块有多重</choice>
+</ask>

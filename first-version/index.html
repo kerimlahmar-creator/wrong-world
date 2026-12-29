@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wrong World</title>
+    <meta name="description" content="Type a line of your physics homework and watch a world that obeys it, next to the real one." />
+    <link rel="icon" href="./favicon.svg" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="problem">
+      <h1>Wrong World</h1>
+      <p>
+        A 4 kg block is let go on a 30° ramp. The friction coefficient is <span class="whole"><i>μ</i> = 0.2</span>,
+        and <span class="whole"><i>g</i> = 9.8 m/s²</span>.
+        <b>Find the block’s acceleration down the ramp.</b>
+      </p>
+    </header>
+
+    <section class="work" aria-label="Your work">
+      <form id="line-form" autocomplete="off">
+        <label for="line">Type one line of your work</label>
+        <input id="line" name="line" value="a = " spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="line-error" />
+        <p id="line-error" class="error" role="alert"></p>
+        <div class="keys">
+          <button class="main" type="submit">Play it</button>
+          <span role="group" aria-label="Insert a symbol">
+            <button type="button" data-insert="θ">θ</button>
+            <button type="button" data-insert="μ">μ</button>
+            <button type="button" data-insert="sin ">sin</button>
+            <button type="button" data-insert="cos ">cos</button>
+          </span>
+        </div>
+      </form>
+      <p id="sample">Nothing written yet? <button type="button" class="plain">Play a common mistake</button></p>
+      <ol id="lines" aria-label="Lines you’ve played"></ol>
+    </section>
+
+    <section id="page" class="page" data-state="start" aria-label="Your page">
+      <div class="page-start">
+        <p>Prop up your phone and your homework shows up here.</p>
+        <button id="link-phone" type="button">Connect your phone</button>
+        <button id="use-camera" type="button" class="plain">Use this computer’s camera</button>
+      </div>
+      <div class="page-code">
+        <div id="code" role="img" aria-label="Code to scan with your phone"></div>
+        <ol>
+          <li>Put your phone on the same Wi-Fi as this computer.</li>
+          <li>Scan the code with its camera.</li>
+          <li>Your phone warns that the page isn’t private, because it comes from this computer and not the internet. If the address is <b id="code-link"></b>, open it anyway: Show Details on an iPhone, Advanced on Android.</li>
+        </ol>
+        <button id="cancel-link" type="button" class="plain">Cancel</button>
+      </div>
+      <div class="page-live">
+        <div id="page-frame" data-mode="photo">
+          <canvas id="page-photo" role="img" aria-label="Live view of your homework page"></canvas>
+          <svg id="page-outline" aria-hidden="true"><polygon /></svg>
+        </div>
+        <div class="page-tools">
+          <button id="straighten" type="button">Straighten</button>
+          <button id="turn" type="button">Turn</button>
+          <button id="bigger" type="button" aria-pressed="false">Bigger</button>
+          <button id="stop-page" type="button">Stop</button>
+        </div>
+      </div>
+      <p id="page-help" role="status" hidden></p>
+    </section>
+
+    <section class="world yours" aria-labelledby="yours-name">
+      <h2 id="yours-name">Your world</h2>
+      <p id="yours-law" class="law">Waiting for a line</p>
+      <canvas id="yours" role="img" aria-label="Your world"></canvas>
+      <p class="ending" id="yours-ending"></p>
+    </section>
+
+    <section class="world real" aria-labelledby="real-name">
+      <h2 id="real-name">The real world</h2>
+      <p id="real-law" class="law"></p>
+      <canvas id="real" role="img" aria-label="The real world"></canvas>
+      <p class="ending" id="real-ending"></p>
+    </section>
+
+    <section class="talk" aria-label="What happened">
+      <div class="said" aria-live="polite">
+        <p id="seen">Type a line, and this block will do whatever your line says.</p>
+        <p id="ask">If your line is right, both blocks move together.</p>
+        <p id="guess" hidden></p>
+      </div>
+
+      <div class="controls">
+        <div class="replay">
+          <button id="again" type="button" disabled>Play again</button>
+          <button id="homework-ramp" type="button" class="plain" disabled>Back to the 30° ramp</button>
+          <label><input id="slow" type="checkbox" /> Slow motion</label>
+        </div>
+        <fieldset id="knobs" disabled>
+          <legend class="unseen">Change the ramp in both worlds</legend>
+          <div>
+            <label for="theta">Tilt</label><output id="theta-out" for="theta">30°</output>
+            <input id="theta" type="range" min="0" max="90" step="5" value="30" />
+          </div>
+          <div>
+            <label for="mu">Friction</label><output id="mu-out" for="mu">0.2</output>
+            <input id="mu" type="range" min="0" max="1" step="0.05" value="0.2" />
+          </div>
+          <div>
+            <label for="m">Mass</label><output id="m-out" for="m">4 kg</output>
+            <input id="m" type="range" min="1" max="10" step="1" value="4" />
+          </div>
+        </fieldset>
+        <p id="knobs-note" hidden>A number only works on the homework’s ramp. Type the formula to change the ramp.</p>
+      </div>
+
+      <div id="answer" hidden>
+        <p id="locked">The reason and the right answer open after you try one fix.</p>
+        <button id="open-answer" type="button" class="main" hidden>Show why, and the right answer</button>
+        <div id="answer-text" hidden tabindex="-1">
+          <div id="why"></div>
+          <ol id="steps"></ol>
+          <p id="check"></p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

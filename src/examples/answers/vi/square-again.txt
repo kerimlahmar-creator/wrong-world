@@ -1,0 +1,8 @@
+<title>Làm thử bài tương tự</title>
+<write>Khai triển $(2x + 1)^2$.</write>
+<ask>Em ra gì?
+<choice say="Thay x bằng một. Ba bình phương là chín, mà cái này ra năm.">$4x^2 + 1$</choice>
+<choice say="Thay x bằng một. Ba bình phương là chín, mà cái này ra bảy. Còn thiếu một dải.">$4x^2 + 2x + 1$</choice>
+<choice right="yes" say="Đúng. Thay x bằng một, hai vế đều bằng chín.">$4x^2 + 4x + 1$</choice>
+</ask>
+<say>Lúc nào cũng có hai dải. Khi nào không chắc, thay x bằng một rồi tính.</say>

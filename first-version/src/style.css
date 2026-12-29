@@ -1,0 +1,230 @@
+/*
+ * The page is an engineering pad: pale green paper with a printed grid. Your world is drawn right on it in pencil.
+ * The real world is the only solid thing here.
+ *
+ * Three typefaces, one job each: handwriting is yours, STIX is the textbook's, Commissioner is the page talking.
+ */
+:root {
+  color-scheme: light;
+  --pad: #e2efdb;
+  --grid: #cbdfc2;
+  --rule: #7fa57f;
+  --graphite: #2b3230;
+  --soft: #4c5a53;
+  --wall: #1f5568;
+  --night: #173f4e;
+  --paint: #ffc933;
+  --pen: #b3202a;
+
+  --hand: 'Mynerve', 'Segoe Print', 'Bradley Hand', cursive;
+  --book: 'STIX Two Text Variable', 'Times New Roman', serif;
+  --talk: 'Commissioner Variable', system-ui, sans-serif;
+
+  --cell: 24px;
+  --edge: clamp(1rem, 2.4vw, 2.25rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100dvh;
+  font: 400 1.0625rem/1.45 var(--talk);
+  color: var(--graphite);
+  background-color: var(--pad);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+
+  display: grid;
+  grid-template-columns: minmax(300px, 22rem) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    'problem problem real'
+    'side    yours   real'
+    'side    talk    talk';
+}
+
+/* ---------- The homework problem ---------- */
+
+.problem { grid-area: problem; padding: 1.4rem var(--edge) 0; }
+.problem h1 { font: 400 1.7rem/1 var(--hand); }
+.problem p { margin-top: 0.7rem; max-width: 38rem; font: 400 1.3rem/1.38 var(--book); text-wrap: pretty; }
+.problem b { font-weight: 650; }
+.whole { white-space: nowrap; }
+
+/* ---------- Your work ---------- */
+
+.work, .page { grid-column: 1; margin: 0 0 0 var(--edge); }
+.work { grid-row: 2; align-self: start; padding-top: 1.75rem; }
+.page { grid-row: 3; padding: 1.5rem 0 2rem; }
+
+form label { font-weight: 600; }
+#line {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.1rem 0.3rem;
+  border: 0;
+  border-bottom: 3px solid var(--graphite);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: 400 1.6rem/1.2 var(--hand);
+}
+#line:focus { outline: none; border-color: var(--wall); background: rgb(255 201 51 / 0.32); }
+#line[aria-invalid='true'] { border-color: var(--pen); }
+.error { color: var(--pen); font-weight: 600; }
+.error:not(:empty) { margin-top: 0.4rem; }
+
+.keys { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; margin-top: 0.8rem; }
+.keys span { display: flex; gap: 0.35rem; }
+.keys span button { min-width: 2.6rem; padding: 0.2rem 0.55rem; font: 400 1.15rem/1.4 var(--hand); }
+#sample { margin-top: 1.1rem; color: var(--soft); }
+
+#lines { list-style: none; padding: 0; margin-top: 1.1rem; display: grid; gap: 0.1rem; max-height: 13rem; overflow-y: auto; }
+#lines button {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 0.2rem 0.3rem 0.2rem 0;
+  border-color: transparent;
+  background: none;
+  font: 400 1.2rem/1.35 var(--hand);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#lines button:hover { background: rgb(255 201 51 / 0.32); }
+#lines svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#lines .wrong svg { color: var(--pen); }
+#lines .right svg { color: var(--wall); }
+
+/* ---------- Buttons ---------- */
+
+button {
+  font: 600 1rem/1.3 var(--talk);
+  color: inherit;
+  padding: 0.5rem 0.85rem;
+  border: 2px solid var(--graphite);
+  border-radius: 4px;
+  background: var(--pad);
+  cursor: pointer;
+}
+button:hover:enabled { background: #fff; }
+button.main { background: var(--graphite); color: #fff; }
+button.main:hover:enabled { background: var(--wall); border-color: var(--wall); }
+button.plain { padding: 0; border: 0; border-radius: 0; background: none; font-weight: 400; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+button.plain:hover:enabled { background: none; color: var(--wall); text-decoration-thickness: 3px; }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 3px solid var(--wall); outline-offset: 3px; }
+
+/* ---------- The two worlds ---------- */
+
+.world { --side: 1.25rem; display: grid; grid-template-rows: auto auto 1fr auto; padding-top: 1.5rem; min-width: 0; }
+.world h2, .law, .ending { padding-inline: var(--side); }
+.world h2 { font-size: 1.0625rem; font-weight: 600; }
+.world canvas { width: 100%; height: clamp(290px, min(31vw, 44vh), 460px); align-self: end; display: block; }
+.law { min-height: 2.3rem; font-size: 1.6rem; line-height: 1.35; overflow-wrap: anywhere; }
+.ending { min-height: 2.6rem; padding-bottom: 0.8rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+.yours { grid-area: yours; }
+.yours .law { font-family: var(--hand); }
+.yours .law.empty { color: var(--soft); }
+.yours .ending { font: 400 1.25rem/1.3 var(--hand); }
+
+.real { grid-area: real; background: var(--wall); color: #fff; }
+.real .law { font-family: var(--book); }
+.real .ending { font: 400 1.2rem/1.35 var(--book); background: var(--night); }
+
+/* ---------- What happened ---------- */
+
+.talk { grid-area: talk; padding: 1.4rem var(--edge) 2.5rem 1.25rem; display: grid; gap: 1.25rem; align-content: start; }
+#seen { font-size: clamp(1.45rem, 2.1vw, 1.9rem); font-weight: 650; line-height: 1.2; text-wrap: balance; }
+#ask { margin-top: 0.45rem; font-size: 1.2rem; max-width: 46rem; text-wrap: pretty; }
+#guess { margin-top: 0.45rem; color: var(--soft); max-width: 46rem; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; }
+.replay { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; align-items: center; }
+.replay label { display: flex; gap: 0.45rem; align-items: center; }
+input[type='checkbox'] { width: 1.15rem; height: 1.15rem; accent-color: var(--wall); }
+
+fieldset { border: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+fieldset > div { display: grid; grid-template-columns: auto 1fr; gap: 0 0.5rem; width: 8.5rem; }
+fieldset output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+fieldset input { grid-column: 1 / -1; width: 100%; margin: 0.25rem 0 0; accent-color: var(--wall); cursor: pointer; }
+fieldset:disabled { opacity: 0.45; }
+fieldset:disabled input { cursor: default; }
+#knobs-note { flex-basis: 100%; color: var(--soft); }
+
+#answer { border-top: 2px solid var(--rule); padding-top: 1.1rem; }
+#locked { color: var(--soft); }
+#answer-text { max-width: 46rem; }
+#answer-text:focus { outline: none; }
+#why p { font-size: 1.2rem; font-weight: 600; }
+#why p + p { margin-top: 0.5rem; }
+#steps { margin-top: 1.1rem; padding-left: 1.4rem; display: grid; gap: 0.65rem; }
+#steps .math { display: block; font: 500 1.3rem/1.35 var(--book); }
+#steps li:last-child .math { width: fit-content; padding: 0 0.4rem; margin-left: -0.4rem; background: var(--paint); }
+#check { margin-top: 1.1rem; }
+
+/* ---------- Your page, live from the phone ---------- */
+
+/* Once your homework is on the screen it goes first, and the line you type comes from it. */
+@media (min-width: 1081px) {
+  body:has(.page:not([data-state='start'])) .page { grid-row: 2; border-top: 0; padding-bottom: 0; }
+  body:has(.page:not([data-state='start'])) .work { grid-row: 3; }
+}
+
+.page > div { display: none; }
+.page[data-state='start'] .page-start, .page[data-state='code'] .page-code, .page[data-state='live'] .page-live { display: grid; gap: 0.8rem; justify-items: start; }
+.page { border-top: 2px solid var(--rule); }
+#code { width: 100%; max-width: 13rem; padding: 0.4rem; background: #fff; }
+#code svg { display: block; width: 100%; height: auto; }
+.page-code ol { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.page-code b { overflow-wrap: anywhere; }
+
+.page[data-state='live'] .page-live { justify-items: stretch; }
+#page-frame { position: relative; overflow: hidden; background: #fff; touch-action: none; }
+#page-photo { display: block; transform-origin: 0 0; }
+#page-outline { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+#page-outline polygon { fill: rgb(255 201 51 / 0.18); stroke: var(--paint); stroke-width: 3; }
+[data-mode='corners'] #page-outline { display: block; }
+.corner { display: none; position: absolute; width: 34px; height: 34px; padding: 0; translate: -50% -50%; border-radius: 50%; border: 3px solid var(--graphite); background: var(--paint); touch-action: none; cursor: grab; }
+[data-mode='corners'] .corner { display: block; }
+.page-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.page-tools button { padding: 0.35rem 0.6rem; font-size: 0.95rem; }
+#page-help { margin-top: 0.8rem; font-weight: 600; }
+
+.page.big { position: fixed; inset: 0; z-index: 2; margin: 0; padding: 1rem var(--edge); border: 0; overflow: auto; background: var(--night); color: #fff; }
+.page.big .page-live { justify-items: center; }
+.page.big #page-frame { width: 100%; }
+.page.big .page-tools { order: -1; }
+.page.big button { color: var(--graphite); }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1080px) {
+  body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'problem problem' 'work page' 'yours real' 'talk talk';
+  }
+  .work { grid-area: work; padding: 1.25rem 0; }
+  .page { grid-area: page; margin: 0 var(--edge) 0 1.25rem; padding: 1.25rem 0; border: 0; }
+  .yours { --side: var(--edge); }
+  .talk { padding-left: var(--edge); }
+  .world canvas { height: clamp(260px, 42vw, 410px); }
+  #lines { max-height: 8rem; }
+}
+
+@media (max-width: 620px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'problem' 'work' 'yours' 'real' 'talk' 'page'; }
+  .problem p { font-size: 1.15rem; }
+  .work { margin-right: var(--edge); }
+  .page { margin-left: var(--edge); border-top: 2px solid var(--rule); }
+  .world { --side: var(--edge); padding-top: 1.1rem; }
+  .world canvas { height: 78vw; }
+  .law { font-size: 1.4rem; }
+  fieldset, fieldset > div { width: 100%; }
+}

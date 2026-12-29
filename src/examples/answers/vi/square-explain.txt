@@ -1,0 +1,23 @@
+<title>Mỗi phần nhân với mọi phần</title>
+<sketch title="$(x + 3)$ nhân $(x + 3)$" width="400" height="260">
+<rect x="90" y="36" width="130" height="130" color="blue" fill="blue"/>
+<rect x="220" y="36" width="80" height="130" color="green" fill="green"/>
+<rect x="90" y="166" width="130" height="80" color="green" fill="green"/>
+<rect x="220" y="166" width="80" height="80" color="orange" fill="orange"/>
+<text x="155" y="26" text-anchor="middle">$x$</text>
+<text x="260" y="26" text-anchor="middle">3</text>
+<text x="74" y="107" text-anchor="middle">$x$</text>
+<text x="74" y="212" text-anchor="middle">3</text>
+<text x="155" y="107" text-anchor="middle" color="blue">$x^2$</text>
+<text x="260" y="107" text-anchor="middle" color="green">$3x$</text>
+<text x="155" y="212" text-anchor="middle" color="green">$3x$</text>
+<text x="260" y="212" text-anchor="middle" color="orange">9</text>
+</sketch>
+<say>Mỗi cạnh có hai phần, một x và một ba. Nên hình vuông có bốn ô, không phải hai.</say>
+<math>x \cdot x + 3 \cdot x + x \cdot 3 + 3 \cdot 3</math>
+<say>Dòng của em chỉ có ô đầu và ô cuối.</say>
+<ask>Vậy phần ở giữa của $(x + 5)^2$ là gì?
+<choice say="Năm x là một dải, mà lúc nào cũng có hai.">$5x$</choice>
+<choice right="yes" say="Đúng. Hai dải năm x.">$10x$</choice>
+<choice say="Hai mươi lăm là hình vuông nhỏ ở góc.">$25$</choice>
+</ask>

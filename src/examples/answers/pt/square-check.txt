@@ -1,0 +1,37 @@
+<read box="143,276,533,334" is="wrong">(x + 3)^2 = x^2 + 3^2</read>
+<read box="150,368,524,424" is="carried">(x + 3)^2 = x^2 + 9</read>
+<mark box="376,276,529,323"/>
+<world class="Algebra" idea="the square of a sum also has two strips in it">every square has two holes in it</world>
+<say at="376,276,529,323">Vamos montar sua resposta: um quadrado (square) de lado x e outro de lado três.</say>
+<slider name="x" from="0" to="4" value="3" step="0.5">$x$</slider>
+<sketch title="Seu mundo" color="red" width="400" height="290">
+<rect x="90" y="36" width="[34*(x+3)]" height="[34*(x+3)]" dashed="yes"/>
+<rect x="90" y="36" width="[34*x]" height="[34*x]" color="red" fill="red"/>
+<rect x="[90+34*x]" y="[36+34*x]" width="102" height="102" color="red" fill="red"/>
+<text x="[90+17*x]" y="[42+17*x]" text-anchor="middle" color="red">$x^2$</text>
+<text x="[141+34*x]" y="[93+34*x]" text-anchor="middle" color="red">$3^2$</text>
+<text x="[90+17*(x+3)]" y="24" text-anchor="middle">$x + 3$</text>
+<text x="80" y="[42+17*(x+3)]" text-anchor="end">$x + 3$</text>
+</sketch>
+<ask slider="x" from="0" to="0">O quadrado tracejado tem largura $x + 3$. Arraste $x$ até seus quadrados vermelhos preencherem tudo.</ask>
+<ask slider="x" from="2" to="4">Isso só funciona quando $x$ é 0. Agora aumente $x$ de novo.</ask>
+<say>Dois cantos sempre ficam vazios. No mundo real, tem alguma coisa ali.</say>
+<sketch title="O mundo real" color="green" width="400" height="290">
+<rect x="90" y="36" width="[34*x]" height="[34*x]" color="red"/>
+<rect x="[90+34*x]" y="[36+34*x]" width="102" height="102" color="red"/>
+<rect x="[90+34*x]" y="36" width="102" height="[34*x]" fill="green" color="green"/>
+<rect x="90" y="[36+34*x]" width="[34*x]" height="102" fill="green" color="green"/>
+<text x="[90+17*x]" y="[42+17*x]" text-anchor="middle" color="red">$x^2$</text>
+<text x="[141+34*x]" y="[93+34*x]" text-anchor="middle" color="red">$3^2$</text>
+<text x="[141+34*x]" y="[42+17*x]" text-anchor="middle" color="green">?</text>
+<text x="[90+17*x]" y="[93+34*x]" text-anchor="middle" color="green">?</text>
+<text x="[90+17*x]" y="24" text-anchor="middle">$x$</text>
+<text x="[141+34*x]" y="24" text-anchor="middle">3</text>
+</sketch>
+<ask>Quanto falta na sua resposta?
+<choice say="Essa é uma das faixas. Procure a gêmea dela.">$3x$</choice>
+<choice right="yes" say="Isso. Duas faixas, cada uma com três de largura e x de comprimento.">$6x$</choice>
+<choice say="O nove já está aí. É seu quadradinho vermelho.">$9$</choice>
+</ask>
+<fix box="376,276,529,323">(x+3)(x+3)</fix>
+<say>É isso que o dois pequeno quer dizer. Desenvolva (multiply out) na sua folha, e as faixas vão aparecer.</say>

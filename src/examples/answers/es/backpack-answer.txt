@@ -1,0 +1,18 @@
+<say at="151,343,357,379">Tú eres quien corre, así que vas primero.</say>
+<fix box="151,343,357,379">I</fix>
+<say at="370,342,491,373">Luego di qué notaste.</say>
+<fix box="370,342,491,373">felt my backpack slip off</fix>
+<sketch title="Ahora corres tú" color="green" width="400" height="190" seconds="4">
+<line x1="8" y1="180" x2="392" y2="180"/>
+<rect x="16" y="40" width="46" height="138"/>
+<rect x="338" y="40" width="46" height="138"/>
+<g move="min(36*t, 120), 0">
+<circle cx="156" cy="92" r="28" color="green"/>
+<text x="156" y="99" text-anchor="middle" color="green">I</text>
+</g>
+<g move="min(36*t, 44), min(90*max(t - 1.2, 0)^2, 50)">
+<rect x="84" y="82" width="40" height="46" rx="11"/>
+<path d="M 92 82 Q 104 62 116 82"/>
+</g>
+</sketch>
+<say>Para probar una oración (sentence) así, pregunta quién hace la palabra con -ing. Ese tiene que ir justo después de la coma (comma).</say>

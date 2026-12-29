@@ -1,0 +1,488 @@
+@font-face { font-family: 'Commissioner Variable'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/commissioner/files/commissioner-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Commissioner Variable'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/commissioner/files/commissioner-vietnamese-wght-normal.woff2') format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: Mynerve; src: url('../node_modules/@fontsource/mynerve/files/mynerve-latin-400-normal.woff2') format('woff2'); unicode-range: U+0-2FF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-22FF; }
+@font-face { font-family: Mynerve; src: url('../node_modules/@fontsource/mynerve/files/mynerve-vietnamese-400-normal.woff2') format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: Mynerve; src: url('../node_modules/@fontsource/mynerve/files/mynerve-greek-400-normal.woff2') format('woff2'); unicode-range: U+370-3FF; }
+@font-face { font-family: 'Nanum Pen Script'; src: url('../node_modules/@fontsource/nanum-pen-script/files/nanum-pen-script-latin-400-normal.woff2') format('woff2'); }
+
+/*
+ * A whiteboard with a metal tray under it. The only colors are the ones the markers write in.
+ * Every marker has one job: red is the student's world, green is the real one, blue asks, and purple is the student's own.
+ */
+:root {
+  color-scheme: light dark;
+  /* The board is white in every light, so what's on it never changes color. */
+  --board: light-dark(#fefefe, #f1f3ef);
+  --ink: #22282a;
+  --quiet: #566064;
+  --line: #ccd3d5;
+  --ledge: light-dark(#e9eced, #22272a);
+  --on-ledge: light-dark(#22282a, #f1f4f4);
+  --on-ledge-quiet: light-dark(#566064, #a9b3b6);
+  --main: light-dark(#22282a, #f1f4f4);
+  --on-main: light-dark(#fff, #22282a);
+  --red: #d92f2b;
+  --blue: #1c5fd4;
+  --green: #14834a;
+  --purple: #7a3cc2;
+  --hand: 'Mynerve', 'Kaiti SC', 'KaiTi', 'Segoe Print', 'Bradley Hand', cursive;
+  --student: 'Nanum Pen Script', 'Mynerve', cursive;
+  --side: clamp(16px, 3.4vw, 64px);
+  --round: 12px;
+  /* Buttons grow a little on a big screen. */
+  --text: clamp(16px, 0.92vw, 19px);
+  --small: clamp(15px, 0.86vw, 18px);
+  --tool: clamp(48px, 2.8vw, 56px);
+  /* One line of what the teacher says. */
+  --say: clamp(30px, 2.05vw, 40px);
+  /* How big the teacher writes. The board changes it on big screens. */
+  --letter: 24px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--ledge); color: var(--ink); font: 16px/1.5 'Commissioner Variable', system-ui, sans-serif; overflow: hidden; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; transition: background 0.15s, scale 0.15s; }
+button:active:not([aria-disabled='true'], :disabled, .line) { scale: 0.97; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+#room { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--board); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px var(--side) 0; }
+header h1 { font-size: clamp(28px, 2vw, 38px); line-height: 44px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+header h1 svg { width: 0.74em; height: 0.74em; margin: 0 0.12em 0 0.11em; vertical-align: -0.1em; overflow: visible; fill: none; }
+header h1 .sea { fill: #2f7de1; }
+header h1 .land { fill: #23a05a; }
+header h1 .edge { stroke: var(--ink); stroke-width: 7; }
+header h1 .ring { stroke: var(--red); stroke-width: 8; stroke-linecap: round; }
+
+#surface {
+  position: relative; overflow: hidden auto; color-scheme: light; padding: 20px var(--side) 72px;
+  /* What scrolls away fades out, instead of being cut in half. */
+  mask-image: linear-gradient(#0000, #000 16px);
+}
+#surface:focus-visible { outline: none; box-shadow: inset 0 -4px var(--blue); }
+#surface[data-mine] { cursor: crosshair; touch-action: none; }
+
+/* What you can do with the page. */
+#tools { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: var(--small); }
+#tools button, #cameras, #language { height: calc(var(--tool) - 8px); padding: 0 16px; border: 1.5px solid var(--line); border-radius: var(--round); background: none; font-weight: 600; white-space: nowrap; }
+#tools button:hover { background: #22282a0f; }
+#tools button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: #fff; }
+#cameras { max-width: 200px; padding: 0 8px; }
+#language { flex: none; padding: 0 10px; font-size: var(--small); }
+#tools[data-for=''], #tools:not([data-for='camera']) :is(#camera-choice, #watch), #tools:not([data-for='camera'], [data-turn]) #turn,
+body:has(#surface[data-page='aim']) #watch { display: none; }
+
+/* The student's writing, without its paper. */
+.work { position: relative; }
+.work > canvas, .marks { position: absolute; pointer-events: none; }
+.work .paper { opacity: 0; }
+.marks { inset: 0; width: 100%; height: 100%; overflow: visible; font-family: var(--hand); }
+.with-paper .paper { opacity: 1; }
+.with-paper .ink { opacity: 0; }
+/* The lines the lesson hasn't reached yet. */
+#below { opacity: 0.38; transition: opacity 0.4s; }
+#below.in-use, #below:hover, #surface[data-mine] #below { opacity: 1; }
+.line { position: absolute; padding: 0; border: 0; border-radius: 8px; background: none; cursor: help; }
+.line:hover { background: #1c5fd414; }
+#surface[data-mine] .line { cursor: crosshair; }
+#card { position: absolute; z-index: 3; display: grid; gap: 8px; justify-items: start; max-width: min(460px, calc(100% - 16px)); padding: 12px 16px 16px; border-radius: var(--round); background: var(--ink); color: #fff; font-size: 15px; }
+#card svg { display: block; max-width: 100%; height: auto; padding: 4px 8px; border-radius: 4px; background: #fff; font-family: var(--hand); }
+#card button { min-height: 40px; padding: 4px 12px; border: 1.5px solid #ffffff80; border-radius: 8px; background: none; font-weight: 600; }
+#card button:hover { background: #fff2; }
+
+/* The lesson, in rows of one or two things next to each other. */
+#lesson { position: relative; display: grid; gap: 16px; }
+#lesson:not(:empty) { padding: 16px 0 32px; }
+.row { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 48px; align-items: start; }
+.row.whole { grid-template-columns: minmax(0, 1fr); }
+.cell { display: grid; gap: 16px; justify-items: start; align-content: start; }
+.block { position: relative; }
+.block > svg:not(.mine) { display: block; max-width: 100%; overflow: visible; font-family: var(--hand); }
+.mine { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* Next to the picture when there's room, and else under it. */
+.block.picture { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 16px; }
+.again { min-height: 44px; white-space: nowrap; padding: 4px 16px; border: 1.5px solid var(--line); border-radius: var(--round); background: none; font-size: var(--small); font-weight: 600; }
+.again:hover { background: #22282a0f; }
+
+/* A question, with boxes to pick from or a line to write on. */
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.choices { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.choice { padding: 0; border: 0; border-radius: 16px; background: none; }
+.choice svg { display: block; max-width: 100%; overflow: visible; font-family: var(--hand); }
+.choice:hover:enabled { background: #1c5fd41c; }
+.choice:disabled { cursor: default; }
+.answered .choice:disabled:not(:has([stroke='#14834a'])) { opacity: 0.45; }
+.reply { display: flex; gap: 12px; width: min(600px, 100%); }
+.reply input { flex: 1; height: 48px; padding: 0 4px; border: 0; border-bottom: 3px solid var(--purple); background: none; color: var(--purple); font: 400 var(--letter)/1 var(--hand); }
+.reply input::placeholder { color: #7d6a99; opacity: 1; }
+.reply button { min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--round); background: var(--purple); color: #fff; font-weight: 650; }
+
+/* A magnet on a line. */
+.slider { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; }
+.slider label { flex: 0 1 calc(var(--letter) * 27); display: flex; align-items: center; gap: 12px; font: 400 calc(var(--letter) * 0.94)/1.2 var(--hand); }
+.slider label > span:first-child { min-width: 5.6em; }
+.slider svg { display: inline-block; vertical-align: middle; overflow: visible; font-family: var(--hand); }
+.slider .end { color: var(--quiet); font-size: 0.8em; }
+.slider input { flex: 1; height: 44px; margin: 0; appearance: none; background: linear-gradient(var(--ink), var(--ink)) center / 100% 4px no-repeat; cursor: grab; }
+.slider input:active { cursor: grabbing; }
+.slider input::-webkit-slider-thumb { appearance: none; width: 36px; height: 36px; border: 4px solid #fefefe; border-radius: 50%; background: var(--blue); }
+.slider input::-moz-range-thumb { box-sizing: border-box; width: 36px; height: 36px; border: 4px solid #fefefe; border-radius: 50%; background: var(--blue); }
+
+#marker { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2; }
+#marker svg { position: absolute; left: -6px; top: -94px; transition: rotate 0.25s, translate 0.25s, opacity 0.12s; }
+/* Between two strokes, the hand comes back a little. After a while it goes away, so it doesn't cover anything. */
+#marker:not(.drawing) svg { translate: 10px 6px; rotate: 9deg; opacity: 0; transition: rotate 0.25s, translate 0.25s, opacity 0.4s 0.9s; }
+/* Next to the phone's drawing and the camera's picture, it would only be in the way. */
+#surface:is([data-page='link'], [data-page='aim']) #marker { display: none; }
+
+/* Before there's a page: what this is, and five worlds to visit. */
+#start, #link, #aim { display: none; }
+#surface[data-page='empty']:not([data-lesson]) #start { display: grid; }
+#surface[data-page='link'] #link { display: grid; }
+#surface[data-page='aim'] #aim { display: grid; }
+#surface:is([data-page='link'], [data-page='aim']) #lesson { display: none; }
+#surface[data-page='empty']:not([data-lesson]) { padding-block: 8px 20px; }
+#start { grid-template-columns: minmax(250px, 0.46fr) minmax(0, 1fr); align-items: center; gap: 32px clamp(24px, 4.5vw, 96px); min-height: 100%; }
+#headline { font-size: clamp(38px, min(4.5vw, 9dvh), 104px); line-height: 1.03; font-weight: 750; letter-spacing: -0.035em; text-wrap: balance; }
+/* Vietnamese stacks its accents on top of the letters. Chinese should only break between words. */
+#headline:lang(vi) { padding-top: 0.12em; line-height: 1.16; }
+#headline:lang(zh) { letter-spacing: 0; word-break: keep-all; }
+:lang(zh) header button { word-spacing: -0.25em; }
+#hello > p { margin-top: 20px; font-size: clamp(18px, 1.35vw, 25px); line-height: 1.45; text-wrap: pretty; }
+#ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+#ways button, #link button { min-height: 52px; padding: 8px 15px; border: 2px solid var(--ink); border-radius: var(--round); background: none; font-size: 17px; font-weight: 650; }
+#ways button:hover, #link button:hover { background: #22282a0f; }
+#ways .main { background: var(--ink); color: #fff; }
+#ways .main:hover { background: #3f484b; }
+
+/* The classes to pick from, a line with a mistake in it, and the two worlds that follow from it. */
+#worlds {
+  display: grid; grid-template: 'classes classes' 'slip slip' 'scene scene' 'if visit' / minmax(0, 1fr) auto;
+  gap: 14px 20px; align-items: center;
+}
+#classes { grid-area: classes; display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; border-bottom: 1.5px solid var(--line); }
+#invite { color: var(--quiet); font-size: var(--text); }
+.class { min-height: 44px; margin-bottom: -1.5px; padding: 0; border: 0; border-bottom: 3px solid #0000; background: none; color: var(--quiet); font-size: var(--text); font-weight: 600; }
+.class:hover { color: var(--ink); }
+.class[aria-pressed='true'] { border-color: var(--ink); color: var(--ink); }
+/* A strip of lined paper. */
+#slip {
+  grid-area: slip; justify-self: start; max-width: 100%; padding: 6px 20px 0 40px; box-shadow: 0 1px 2px #22282a40, 0 5px 14px #22282a1f;
+  background: linear-gradient(#e7a3a3, #e7a3a3) 26px 0 / 1.5px 100% no-repeat, linear-gradient(#bfd3e6, #bfd3e6) 0 calc(100% - 14px) / 100% 1.5px no-repeat, #fbfaf6;
+}
+#slip svg { display: block; max-width: 100%; height: auto; overflow: visible; font-family: var(--student); }
+#scene { grid-area: scene; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; cursor: pointer; }
+#if { grid-area: if; font-size: clamp(19px, 1.5vw, 29px); line-height: 1.3; font-weight: 550; text-wrap: balance; }
+#then { color: var(--red); }
+#visit { grid-area: visit; min-height: 48px; padding: 8px 20px; border: 2px solid var(--ink); border-radius: var(--round); background: none; font-size: 17px; font-weight: 650; }
+#visit:hover { background: #22282a0f; }
+
+/* The student's own worlds, instead of an example. */
+#your-worlds { margin-right: auto; }
+#been { grid-column: 1 / -1; grid-row: slip-start / visit-end; align-self: start; }
+#been ul { margin: 0; padding: 0; list-style: none; }
+#been li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; min-height: 76px; align-items: center; gap: 0 20px; padding: 12px 0; border-bottom: 1.5px solid var(--line); }
+#been b { grid-row: 1; color: var(--red); font-size: clamp(19px, 1.5vw, 29px); line-height: 1.3; font-weight: 600; text-wrap: balance; }
+#been b + span { grid-row: 2; }
+#been span { color: var(--quiet); font-size: var(--text); }
+#been .next { grid-area: 1 / 2 / 3; }
+#been li button { grid-area: 1 / 3 / 3; }
+#been .out :is(b, .next) { color: var(--green); }
+#been .due b { color: var(--ink); }
+#been li button { min-height: 44px; padding: 4px 16px; border: 1.5px solid var(--line); border-radius: var(--round); background: none; font-size: var(--text); font-weight: 600; white-space: nowrap; }
+#been li button:hover { background: #22282a0f; }
+#been li .main { border-color: var(--ink); background: var(--ink); color: #fff; }
+#been li .main:hover { background: #3f484b; }
+#been p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding-top: 8px; color: var(--quiet); font-size: var(--small); }
+#been p button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* How this page can see through the phone, and next to it how to set the phone up. */
+#link { grid-template-columns: minmax(300px, 400px) minmax(0, max(720px, 48vw)); align-content: center; justify-content: center; gap: 24px clamp(40px, 5vw, 96px); min-height: 100%; font-size: var(--text); }
+#link > div { display: grid; gap: 14px; align-content: start; justify-items: start; }
+#link > div:first-child { gap: 26px; }
+#iphone p { margin-top: 10px; }
+#scan { display: grid; grid-template: auto 1fr / auto minmax(0, 1fr); gap: 8px 20px; }
+#link h2 { font-size: clamp(24px, 1.6vw, 31px); line-height: 1.25; letter-spacing: -0.01em; }
+#link p { color: var(--quiet); }
+#code { grid-row: span 2; width: clamp(140px, 100dvh - 590px, 200px); }
+#code svg { display: block; width: 100%; height: auto; }
+#link .setup-drawing { justify-self: center; width: min(100%, (100dvh - 540px) * 1.57); min-width: min(100%, 340px); }
+#link .setup-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; }
+
+/* What the camera sees, in a frame that has the color of the sign next to it. */
+#aim { grid-template-columns: fit-content(66%) minmax(280px, 420px); align-content: center; align-items: start; justify-content: center; gap: 24px clamp(28px, 3.5vw, 64px); min-height: 100%; }
+#frame { position: relative; justify-self: end; margin: 10px; border-radius: 8px; box-shadow: 0 0 0 10px var(--level); transition: box-shadow 0.25s; }
+#frame canvas { display: block; max-width: 100%; max-height: calc(100dvh - 330px); border-radius: 2px; background: #3a4245; }
+#beside { display: grid; gap: 16px; align-content: start; }
+#aim[data-through='webcam'] .setup-drawing, #aim:not([data-through='iphone']) :is(.setup-steps, #other-phone), #beside:has(#sign[hidden]) { display: none; }
+/* An iPhone that's the camera of a Mac has a wide picture, and needs its own steps. They stay dark, because the student does them at their own speed. */
+#aim[data-through='iphone'] { grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); }
+#aim[data-through='iphone'] #beside { grid-template-columns: minmax(300px, 6fr) minmax(0, 5fr); gap: 14px 32px; justify-items: start; }
+#aim[data-through='iphone'] #beside > * { grid-column: 1; }
+#aim[data-through='iphone'] .sign { width: 100%; }
+#aim[data-through='iphone'] #beside .setup-drawing { grid-area: 1 / 2 / span 4; width: 100%; padding-top: 8px; }
+#aim .setup-steps { display: grid; gap: 10px; font-size: var(--text); }
+#aim .setup-steps li { animation: none; color: var(--ink); }
+#aim .setup-steps span { color: var(--quiet); }
+#aim .setup-steps svg { width: 26px; height: 15px; margin-left: 4px; fill: currentColor; }
+#other-phone { min-height: 44px; padding: 0; border: 0; background: none; color: var(--quiet); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#sign-offers { display: flex; flex-wrap: wrap; gap: 8px; }
+#sign-offers:empty { display: none; }
+#sign-offers button { min-height: 48px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: var(--round); background: none; font-size: 17px; font-weight: 650; }
+#sign-offers button:hover { background: #22282a0f; }
+
+/* It says if the page can be read. Its colors are gray while it's looking, yellow when something has to change, and green when all is well. */
+[data-level] { --level: #d3dadc; --on-level: var(--ink); }
+[data-level='fix'] { --level: #f9c62e; }
+[data-level='good'] { --level: var(--green); --on-level: #fff; }
+.sign { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 2px 16px; padding: 18px 20px; border-radius: var(--round); background: var(--level); color: var(--on-level); transition: background 0.25s; }
+.sign b { font-size: 22px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.sign span { grid-column: 2; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+.symbol { grid-row: span 2; display: block; width: 44px; height: 44px; fill: none; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+.symbol > * { display: none; }
+[data-level='wait'] > .symbol .wait, [data-level='fix'] > .symbol .fix, [data-level='good'] > .symbol .good { display: inline; }
+.symbol .wait { stroke: var(--on-level); stroke-width: 4.5; stroke-dasharray: 12 11.88; transform-origin: center; }
+.symbol g circle { fill: var(--on-level); }
+.symbol g path { stroke: var(--level); }
+@media (prefers-reduced-motion: no-preference) { .symbol .wait { animation: turn 6s linear infinite; } }
+@keyframes turn { to { transform: rotate(1turn); } }
+/* A ring around the corner, so the corner itself stays visible. */
+.dot { position: absolute; width: 48px; height: 48px; margin: -24px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(#0000 9px, #fff 10px 12px, var(--blue) 13px 17px, #fff 18px 19px, #0000 20px); cursor: grab; touch-action: none; }
+.dot:active { cursor: grabbing; }
+
+/* The ledge. */
+#ledge { display: grid; gap: 12px; padding: 12px var(--side) 20px; border-top: 1.5px solid light-dark(#c9d0d2, #3a4245); background: var(--ledge); color: var(--on-ledge); }
+
+/* What the teacher says, like the captions of a film. */
+#strip { display: flex; align-items: center; gap: 12px; min-height: calc(2 * var(--say)); }
+#words { flex: 1; display: grid; align-content: center; }
+#said { max-height: calc(2 * var(--say)); overflow-y: auto; scrollbar-width: none; scroll-behavior: smooth; font-size: calc(var(--say) * 0.7); line-height: var(--say); font-weight: 500; text-wrap: pretty; }
+#said p { color: var(--on-ledge-quiet); font-weight: 400; }
+#said p:last-child { color: var(--on-ledge); font-weight: 550; }
+#said .student, #said .student:last-child { color: light-dark(#59219e, #d9c3f8); }
+#said .trouble:last-child { color: light-dark(#94150f, #ffb9ad); }
+#words:has(#waiting:not([hidden])) #said { max-height: var(--say); }
+#waiting { font-size: calc(var(--say) * 0.6); line-height: var(--say); }
+#offers { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
+#offers:empty { display: none; }
+#strip button { min-height: 44px; padding: 8px 16px; font-size: var(--text); border: 1.5px solid light-dark(#22282a73, #f1f4f480); border-radius: var(--round); background: none; font-weight: 600; white-space: nowrap; }
+#strip button:hover { background: light-dark(#22282a14, #f1f4f41f); }
+#strip button.main { border-color: var(--main); background: var(--main); color: var(--on-main); }
+#ledge :focus-visible { outline-color: light-dark(#1c5fd4, #8fb7ff); }
+#voice { display: flex; align-items: center; gap: 8px; }
+#voice[aria-pressed='true'] .cross, #voice[aria-pressed='false'] .waves { display: none; }
+#voice[aria-pressed='false'] { color: var(--on-ledge-quiet); }
+/* What the camera sees now. */
+#strip #corner { min-height: 0; padding: 0; border: 0; border-radius: 4px; }
+#corner:disabled { cursor: default; }
+#corner canvas { display: block; height: 60px; width: auto; max-width: 112px; object-fit: contain; border-radius: 4px; }
+/* The same sign as while aiming, but only its symbol. */
+#strip #corner { position: relative; box-shadow: 0 0 0 3px var(--level); }
+#corner .symbol { position: absolute; right: -11px; top: -11px; width: 26px; height: 26px; border-radius: 50%; background: var(--level); }
+#corner .symbol g circle { fill: none; }
+#corner .symbol g path { stroke: var(--on-level); }
+#corner .symbol .wait { r: 13px; }
+
+/* Each button is a marker, and its cap is the color it draws in. */
+#tray { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: var(--text); }
+.pen { position: relative; height: var(--tool); padding: 0 20px 0 60px; border: 0; border-radius: var(--round); background: #fff; color: var(--ink); font-weight: 650; white-space: nowrap; }
+.pen::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 36px; border-radius: var(--round) 4px 4px var(--round); background: var(--cap); }
+.pen::after { content: ''; position: absolute; inset: 0 auto 0 40px; width: 4px; background: var(--cap); }
+.pen:hover:not([aria-disabled='true']) { background: light-dark(#f6f8f8, #dfe4e5); }
+.pen[aria-disabled='true'] { cursor: default; background: light-dark(#ffffff80, #ffffff1f); color: var(--on-ledge-quiet); }
+.pen.red { --cap: var(--red); }
+.pen.blue { --cap: var(--blue); }
+.pen.green { --cap: var(--green); }
+.pen.purple { --cap: var(--purple); }
+/* With a page on the board and nothing said about it yet, there's one thing to do. */
+#room:has(#surface[data-page='page']:not([data-lesson])) #check { background: var(--main); color: var(--on-main); }
+/* The student's own marker, out of the tray and in their hand. */
+#mine[aria-pressed='true'] { translate: 0 -8px; box-shadow: 0 0 0 3px var(--purple); }
+#ask { flex: 1 1 260px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#question { grid-area: 1 / 1; width: 100%; height: var(--tool); padding: 0 16px; border: 1.5px solid #7f8a8e; border-radius: var(--round); background: #fff; color: var(--ink); }
+#question::placeholder { color: #667074; opacity: 1; }
+#question:placeholder-shown { text-overflow: ellipsis; }
+#ask:has(#mic:not([hidden])) #question { padding-right: 52px; }
+/* The microphone sits inside the box, at its end. */
+#mic { grid-area: 1 / 1; place-self: center end; margin-right: 4px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink); }
+#mic:hover { background: #22282a14; }
+#mic[aria-pressed='true'] { background: var(--purple); color: #fff; }
+#send { min-width: 68px; height: var(--tool); padding: 0 14px; border: 0; border-radius: var(--round); background: var(--main); color: var(--on-main); font-weight: 650; }
+#send[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+/* The eraser: a grip on top, felt underneath. */
+#wipe { height: var(--tool); padding: 0 20px 12px; border: 0; border-radius: var(--round) var(--round) 4px 4px; background: linear-gradient(#0000 calc(100% - 12px), #4d565a 0), #fff; color: var(--ink); font-weight: 650; }
+
+dialog { width: fit-content; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 16px; background: var(--board); color: var(--ink); color-scheme: light; }
+dialog::backdrop { background: #14181aa6; }
+dialog h2 { font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+dialog p { margin-top: 12px; }
+dialog button { min-height: 48px; margin: 20px 8px 0 0; padding: 8px 20px; border: 1.5px solid var(--line); border-radius: var(--round); background: none; font-weight: 650; }
+dialog .main { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+/* Homework that's typed instead of shown. */
+#typing form { width: min(720px, calc(100vw - 24px)); padding: 28px 32px 32px; }
+dialog textarea { display: block; width: 100%; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: var(--round); background: #fff; color: var(--ink); font-size: 17px; line-height: 1.5; resize: vertical; }
+#typed { max-height: calc(100dvh - 330px); margin-top: 16px; }
+#typed.program { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; white-space: pre; }
+#typing-note { color: var(--red); font-weight: 600; }
+
+/* A card for a friend, or a correction for a teacher: the picture, and next to it what it's for. */
+:is(#friend, #correction) > div { display: grid; grid-template-columns: auto minmax(0, 340px); align-items: center; gap: 32px; padding: 24px 32px 24px 24px; }
+:is(#friend, #correction) canvas { display: block; max-width: 100%; max-height: calc(100dvh - 76px); border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
+#correction > div { grid-template-columns: auto minmax(0, 400px); }
+#correction label { display: block; margin: 16px 0 6px; font-weight: 650; }
+:is(#friend-note, #correction-note) { color: var(--quiet); }
+#correction-note:empty { display: none; }
+
+/* The camera's own picture. The board and the phone paint it where it's needed. */
+.feed { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* The phone, when it's the camera. Before that, it shows how to set it up. */
+#phone-view { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--board); }
+#phone-setup { overflow-y: auto; padding: 24px 20px 20px; display: grid; gap: 14px; align-content: start; }
+#phone-setup h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+#phone-setup .setup-steps { display: grid; gap: 14px; }
+#phone-panel { padding: 14px 20px max(20px, env(safe-area-inset-bottom)); display: grid; gap: 12px; border-top: 1.5px solid var(--line); }
+#phone-panel button { min-height: 56px; border: 2px solid var(--ink); border-radius: var(--round); background: none; font-size: 18px; font-weight: 650; }
+#phone-panel .main { background: var(--ink); color: #fff; }
+#phone-panel .main:disabled { opacity: 0.6; }
+#phone-note:empty, #phone-sign:empty { display: none; }
+#phone-photo { display: none; }
+/* Then the whole screen has the color of the sign, so it can be seen from the side, too. */
+#phone-view[data-level] { background: var(--level); color: var(--on-level); }
+#phone-view[data-level] #phone-setup { display: none; }
+#phone-view[data-level] #phone-photo { display: block; justify-self: center; align-self: center; max-width: calc(100% - 24px); max-height: calc(100% - 24px); margin: 12px; border-radius: 4px; }
+#phone-view[data-level] #phone-panel { border: 0; }
+#phone-view .sign { padding: 0; background: none; }
+
+/* No room for everything on one row: the question gets a row of its own, together with the eraser. */
+@media (max-width: 1220px) {
+  .pen { flex: 1 1 auto; padding: 0 12px 0 56px; }
+  #ask { flex-basis: calc(100% - 132px); }
+  #ways button { font-size: 16px; }
+  #visit { padding-inline: 14px; font-size: 16px; }
+  #classes { column-gap: 14px; }
+}
+
+/* A tablet that's held upright: the example worlds go below everything else, and so does how to set up the phone. */
+@media (max-width: 960px) {
+  #link { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  #link .setup-drawing { justify-self: start; width: min(100%, 520px); }
+  #aim, #aim[data-through='iphone'] { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; }
+  /* The picture stays next to its sign, and the steps for an iPhone come after both. */
+  #aim[data-through='iphone'] #beside:not(:has(#sign[hidden])) { display: contents; }
+  #aim[data-through='iphone'] :is(.sign, #sign-offers, .setup-steps) { width: 100%; max-width: 560px; }
+  #aim[data-through='iphone'] :is(.sign, #sign-offers) { order: -1; }
+  #beside { grid-row: 1; width: 100%; max-width: 560px; }
+  #beside .setup-drawing { display: none; }
+  #frame { justify-self: center; }
+  #frame canvas { max-height: max(180px, 100dvh - 500px); }
+  #start { grid-template-columns: minmax(0, 1fr); }
+  #headline { font-size: clamp(38px, 11vw, 60px); }
+}
+
+/* The same number is in screen.ts: below it, two things no longer fit next to each other. */
+@media (max-width: 780px) {
+  header { min-height: 52px; }
+  header h1 { font-size: 21px; }
+  #tools { font-size: 14px; }
+  #tools button { padding: 0 12px; }
+  #camera-choice span { display: none; }
+  /* The header is full once there's a page, so the language is picked before that. */
+  body:not(:has(#surface[data-page='empty'])) #language { display: none; }
+  #language { font-size: 14px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  #start { align-content: start; gap: 20px; }
+  #hello > p { margin-top: 12px; }
+  #ways { gap: 6px; margin-top: 16px; }
+  #ways button { padding-inline: 11px; }
+  #worlds { grid-template: 'classes' 'slip' 'scene' 'if' 'visit' / minmax(0, 1fr); }
+  #classes { justify-content: space-between; gap: 0 8px; }
+  #invite, #your-worlds { flex-basis: 100%; text-align: start; }
+  #your-worlds:not([hidden]) + #invite { display: none; }
+  #been li { grid-template-columns: minmax(0, 1fr) auto; }
+  #been .next { grid-area: 3 / 1; }
+  #been li button { grid-area: 1 / 2 / 4; }
+  #scene { grid-template-columns: minmax(0, 1fr); }
+  #scene svg { aspect-ratio: auto; max-height: none; }
+  #visit { justify-self: start; }
+  #ledge { gap: 8px; padding: 8px 12px 12px; }
+  #strip { --say: 25px; flex-wrap: wrap; gap: 8px; min-height: 56px; }
+  #words { flex-basis: 60%; }
+  #strip:has(#offers:not(:empty)) #words { flex-basis: 100%; }
+  #said { max-height: calc(3 * var(--say)); }
+  #offers { flex: 1 1 auto; justify-content: start; }
+  #voice span { display: none; }
+  #tray { gap: 8px; }
+  .pen { height: 44px; padding: 0 12px 0 36px; font-size: 14px; }
+  .pen::before { width: 20px; }
+  .pen::after { left: 24px; }
+  #ask { flex: 1 1 220px; order: 1; }
+}
+
+/* A phone. */
+@media (max-width: 780px) {
+  :is(#friend, #correction) > div { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; padding: 16px; }
+  #friend canvas { max-height: 56dvh; }
+  #correction canvas { max-height: 40dvh; }
+  dialog h2 { font-size: 24px; }
+  #typing form { padding: 16px; }
+  #friend button { margin-top: 12px; }
+}
+@media (max-width: 480px) {
+  header { gap: 8px; padding-inline: 12px; }
+  header h1 { font-size: clamp(16px, 5vw, 21px); }
+  #tools { gap: 6px; font-size: clamp(13px, 3.8vw, 14px); }
+  #tools button { flex: none; padding: 0 clamp(7px, 2.5vw, 10px); }
+  :is(#paper, #watch) span { display: none; }
+  /* There's no room for everything. A phone knows which way is up, and once it sees the page, it's the right camera. */
+  #tools[data-for='camera'] #turn, body:has(#surface[data-page='page']) #camera-choice { display: none; }
+  #cameras { max-width: 32vw; }
+  #paper::first-letter { text-transform: uppercase; }
+  /* Without a page there's nothing to use the markers on, so the worlds get their room. */
+  #room:has(#surface[data-page='empty']:not([data-lesson])) :is(.pen, #wipe) { display: none; }
+}
+
+/* A phone on its side: everything around the board gets smaller, and the markers stay on one row that scrolls. */
+/* A laptop with a low window: a long headline shouldn't push the buttons out of view. */
+@media (max-height: 700px) and (min-width: 961px) {
+  #headline { font-size: clamp(34px, min(4vw, 7.6dvh), 104px); }
+  #hello > p { margin-top: 12px; }
+  #ways { margin-top: 16px; }
+}
+@media (max-height: 500px) {
+  #phone-setup { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 32px; padding-block: 16px; }
+  #phone-setup :is(h1, p) { grid-column: 1 / -1; }
+  #phone-view[data-level] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(260px, 0.5fr); }
+  #phone-view[data-level] #phone-panel { align-content: center; }
+  header { min-height: 40px; padding-top: 4px; }
+  header h1 { font-size: 20px; line-height: 32px; }
+  #tools button, #cameras, #language { height: 36px; padding: 0 12px; font-size: 14px; }
+  #surface { padding-block: 8px 40px; }
+  #frame canvas { max-height: calc(100dvh - 190px); }
+  #ledge { gap: 6px; padding-block: 6px 8px; }
+  #strip { --say: 23px; min-height: 46px; flex-wrap: nowrap; }
+  #said { max-height: calc(2 * var(--say)); }
+  #offers { flex: 0 1 auto; flex-wrap: nowrap; }
+  #strip button { min-height: 40px; padding: 4px 12px; font-size: 14px; }
+  #tray { --tool: 42px; flex-wrap: nowrap; gap: 8px; margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); overflow-x: auto; scrollbar-width: none; }
+  #tray > * { flex: none; }
+  .pen { height: var(--tool); padding: 0 10px 0 30px; font-size: 14px; }
+  .pen::before { width: 18px; }
+  .pen::after { left: 21px; width: 3px; }
+  #ask { flex: 1 0 176px; order: 0; }
+  #send { min-width: 54px; }
+  #wipe { padding-inline: 14px; font-size: 14px; }
+  #mine[aria-pressed='true'] { translate: none; box-shadow: inset 0 0 0 3px var(--purple); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+  button:active { scale: none !important; }
+}

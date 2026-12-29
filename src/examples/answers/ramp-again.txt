@@ -1,0 +1,8 @@
+<title>Try one like it</title>
+<write>A block sits on a ramp that's tilted by $\theta$. How hard does the ramp push back on it?</write>
+<ask>The normal force $N$ is…
+<choice say="Test it on flat ground. That gives zero, so the floor wouldn't hold the block up at all.">$mg\sin\theta$</choice>
+<choice right="yes" say="Yes. On flat ground that's its whole weight, and on a cliff it's nothing.">$mg\cos\theta$</choice>
+<choice say="That works on flat ground. But a block falling next to a cliff isn't pushed by it at all.">$mg$</choice>
+</ask>
+<say>Whenever you're not sure, try flat ground, then try a cliff. Only one answer passes both.</say>

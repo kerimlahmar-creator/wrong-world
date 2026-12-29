@@ -1,0 +1,8 @@
+<title>Prueba uno parecido</title>
+<write>¿Qué tan empinada es $y = e^{4x}$?</write>
+<ask>$y'$ es…
+<choice say="En cero, eso da una pendiente (slope) de uno. Eso es e a la equis sola, y esta crece cuatro veces más rápido.">$e^{4x}$</choice>
+<choice say="En cero sí coincide. Pero más adelante, la curva se empina mucho más que eso, porque el cuatro equis sigue allá arriba.">$4e^x$</choice>
+<choice right="yes" say="Sí. El exponente (exponent) crece cuatro veces más rápido, así que la pendiente es cuatro veces mayor.">$4e^{4x}$</choice>
+</ask>
+<say>Funciona igual con ondas y con crecimiento. Lo que acelera lo de adentro multiplica la pendiente.</say>

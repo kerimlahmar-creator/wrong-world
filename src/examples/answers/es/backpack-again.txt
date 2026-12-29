@@ -1,0 +1,11 @@
+<title>Prueba una parecida</title>
+<write>After eating lunch, the bell rang.</write>
+<ask>En esta oración (sentence), ¿quién almorzó?
+<choice say="Es lo que uno esperaría. Pero mira lo primero después de la coma (comma).">los estudiantes</choice>
+<choice right="yes" say="Sí. La campana va justo después de la coma, así que la campana almorzó.">la campana</choice>
+</ask>
+<ask>¿De qué otra forma podría empezar?
+<choice right="yes" say="Sí. Ahora hay alguien que almuerce.">After we ate lunch,</choice>
+<choice say="Eso todavía no dice quién come, así que le vuelve a tocar a la campana.">After eating our lunch,</choice>
+</ask>
+<say>Pregunta quién lo hace y luego mira justo después de la coma. Así atrapas casi todas las oraciones como estas.</say>

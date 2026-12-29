@@ -1,0 +1,16 @@
+<say at="376,276,529,323">Trước tiên viết bình phương thành hai cặp ngoặc.</say>
+<fix box="376,276,529,323">(x+3)(x+3)</fix>
+<say at="385,369,518,419">Rồi mỗi phần nhân với mọi phần. Hai dải cộng lại thành sáu x.</say>
+<fix box="383,368,520,420">x^2 + 6x + 9</fix>
+<sketch title="Không thiếu gì cả" color="green" width="400" height="240">
+<rect x="90" y="10" width="220" height="220" color="green"/>
+<rect x="90" y="10" width="136" height="136" color="green" fill="green"/>
+<rect x="226" y="10" width="84" height="136" color="green" fill="green"/>
+<rect x="90" y="146" width="136" height="84" color="green" fill="green"/>
+<rect x="226" y="146" width="84" height="84" color="green" fill="green"/>
+<text x="158" y="84" text-anchor="middle">$x^2$</text>
+<text x="268" y="84" text-anchor="middle">$3x$</text>
+<text x="158" y="194" text-anchor="middle">$3x$</text>
+<text x="268" y="194" text-anchor="middle">9</text>
+</sketch>
+<say>Em có thể nhẩm để kiểm tra. Thay x bằng một: bốn bình phương là mười sáu, và một cộng sáu cộng chín cũng là mười sáu.</say>

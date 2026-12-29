@@ -1,0 +1,22 @@
+<title>改个数，别改物质</title>
+<sketch title="$2H_2O$ 是两个完整的水分子" width="400" height="130">
+<circle cx="100" cy="50" r="31" color="blue" fill="blue"/>
+<circle cx="62" cy="84" r="21" color="gray" fill="gray"/>
+<circle cx="138" cy="84" r="21" color="gray" fill="gray"/>
+<text x="100" y="54" text-anchor="middle">O</text>
+<text x="60" y="91" text-anchor="middle">H</text>
+<text x="140" y="91" text-anchor="middle">H</text>
+<circle cx="290" cy="50" r="31" color="blue" fill="blue"/>
+<circle cx="252" cy="84" r="21" color="gray" fill="gray"/>
+<circle cx="328" cy="84" r="21" color="gray" fill="gray"/>
+<text x="290" y="54" text-anchor="middle">O</text>
+<text x="250" y="91" text-anchor="middle">H</text>
+<text x="330" y="91" text-anchor="middle">H</text>
+</sketch>
+<say>前面的大数字表示有几个分子 (molecule)。小数字表示一个分子由什么组成。</say>
+<write>小数字不能动。改了一个，就变成另一种物质了。</write>
+<ask>两个水分子需要四个 H 原子。那是几个 $H_2$？
+<choice say="四个就带来八个原子了，因为每个本身就有两个。">4</choice>
+<choice right="yes" say="对。两个分子，每个两个原子。">2</choice>
+<choice say="一个只带来两个原子，只够一个水分子。">1</choice>
+</ask>

@@ -1,0 +1,20 @@
+<read box="142,282,391,344" is="right">y = \sin(2x)</read>
+<read box="149,364,421,432" is="wrong">y' = \cos(2x)</read>
+<read box="142,452,506,520" is="carried">y'(0) = \cos 0 = 1</read>
+<mark box="257,374,323,420"/>
+<world class="Calculus" idea="whatever speeds up the inside multiplies the slope">every hill is half as steep as it looks</world>
+<say at="493,464,505,500">Sua última linha diz que a inclinação (slope) no zero é um. Vamos colocar isso em cima da onda de verdade.</say>
+<slider name="slope" from="0" to="3" value="1" step="0.1">inclinação</slider>
+<graph title="A onda real e sua inclinação" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin(2*x)" color="blue">$\sin(2x)$</curve>
+<curve f="[slope]*x" color="red">sua inclinação</curve>
+<point x="0" y="0" color="black"></point>
+</graph>
+<ask slider="slope" from="1.9" to="2.1">Gire a reta vermelha até ela acompanhar a onda no zero.</ask>
+<say>Precisa ser dois, não um. A onda de verdade é duas vezes mais íngreme do que sua derivada (derivative) diz.</say>
+<ask>Olhe dentro do seno. Quando $x$ aumenta 1, o que acontece com $2x$?
+<choice say="Teste. Dois vezes um é dois, e dois vezes dois é quatro.">aumenta 1</choice>
+<choice right="yes" say="Isso. Tudo lá dentro acontece duas vezes mais rápido, então a onda sobe duas vezes mais rápido.">aumenta 2</choice>
+</ask>
+<fix box="257,374,323,420">2\cos</fix>
+<say>Esse dois a mais é a regra da cadeia. Agora refaça a última linha. Que inclinação você encontra?</say>

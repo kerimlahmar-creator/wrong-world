@@ -1,0 +1,8 @@
+<title>Try one like it</title>
+<write>Multiply out $(2x + 1)^2$.</write>
+<ask>What do you get?
+<choice say="Put in one for x. Three squared is nine, but this gives five.">$4x^2 + 1$</choice>
+<choice say="Put in one for x. Three squared is nine, but this gives seven. One strip is still missing.">$4x^2 + 2x + 1$</choice>
+<choice right="yes" say="Yes. Put in one for x, and both sides are nine.">$4x^2 + 4x + 1$</choice>
+</ask>
+<say>There are always two strips. If you're ever not sure, put in one for x and count.</say>

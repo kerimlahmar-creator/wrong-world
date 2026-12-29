@@ -1,0 +1,35 @@
+<read box="490,255,840,465" is="right">a block on a ramp tilted 30°</read>
+<read box="140,500,342,552" is="right">\Sigma F = ma</read>
+<read box="148,590,496,653" is="wrong">mg\cos\theta = ma</read>
+<read box="140,678,402,741" is="carried">a = g\cos\theta</read>
+<read box="147,762,732,820" is="carried">a = 9.8\cos 30^\circ = 8.5 \text{ m/s}^2</read>
+<say at="140,500,342,552">开头很好。合力 (net force) 等于质量乘以加速度。</say>
+<mark box="233,602,307,638"/>
+<world class="Physics" idea="only the part of gravity along the ramp speeds the block up">things slide on flat ground</world>
+<say at="233,602,307,638">这个词决定了重力沿斜面拉木块的力有多大。我们来试试。</say>
+<slider name="tilt" from="0" to="45" value="30" step="1" unit="°">倾角</slider>
+<sketch title="你的世界" color="red" width="400" height="220" seconds="4">
+<line x1="20" y1="211" x2="390" y2="211"/>
+<line x1="[370-260*cos(tilt*pi/180)]" y1="[210-260*sin(tilt*pi/180)]" x2="[370-260*cos(tilt*pi/180)]" y2="211"/>
+<g transform="rotate([tilt] 370 210)">
+<line x1="110" y1="210" x2="370" y2="210"/>
+<g move="min(40*cos([tilt]*pi/180)*t^2, 190), 0"><rect x="118" y="168" width="54" height="40" color="red" fill="red"/></g>
+</g>
+</sketch>
+<ask slider="tilt" from="0" to="1">把斜面拖平。你的木块会怎样？</ask>
+<say>地面是平的，你的木块还是自己冲出去了。在你的世界里，书都没法放在桌上。</say>
+<sketch title="真实的世界" color="green" width="400" height="220" seconds="4">
+<line x1="20" y1="211" x2="390" y2="211"/>
+<line x1="[370-260*cos(tilt*pi/180)]" y1="[210-260*sin(tilt*pi/180)]" x2="[370-260*cos(tilt*pi/180)]" y2="211"/>
+<g transform="rotate([tilt] 370 210)">
+<line x1="110" y1="210" x2="370" y2="210"/>
+<g move="min(40*sin([tilt]*pi/180)*t^2, 190), 0"><rect x="118" y="168" width="54" height="40" color="green" fill="green"/></g>
+</g>
+</sketch>
+<ask>真实的木块一动不动。那什么在平地上是零，在悬崖上最大？
+<choice right="yes" say="对。没有倾斜，就没有沿斜面的拉力。">$\sin\theta$</choice>
+<choice say="零度的余弦是一，已经是最大了。所以你的木块才冲了出去。">$\cos\theta$</choice>
+<choice say="它在平地上是零，可快到悬崖时会无限增大。没有东西能落得比 g 还快。">$\tan\theta$</choice>
+</ask>
+<fix box="233,602,307,638">\sin</fix>
+<say>现在把纸上它下面的两行也改掉。加速度 (acceleration) 是多少？</say>

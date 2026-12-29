@@ -1,0 +1,8 @@
+<title>Try one like it</title>
+<write>How steep is $y = e^{4x}$?</write>
+<ask>$y'$ is…
+<choice say="At zero, that gives a slope of one. That's plain e to the x, and this one grows four times as fast.">$e^{4x}$</choice>
+<choice say="At zero that fits. But further along, the curve gets much steeper than this, because the four x is still up there.">$4e^x$</choice>
+<choice right="yes" say="Yes. The exponent grows four times as fast, so the slope is four times as big.">$4e^{4x}$</choice>
+</ask>
+<say>It works the same way for waves and for growth. Whatever speeds up the inside multiplies the slope.</say>

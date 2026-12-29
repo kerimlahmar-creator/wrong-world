@@ -1,0 +1,8 @@
+<title>做一道类似的</title>
+<write>$y = e^{4x}$ 有多陡？</write>
+<ask>$y'$ 是…
+<choice say="在零处，这样算出的斜率 (slope) 是一。那是普通的 e 的 x 次方，而这个增长快四倍。">$e^{4x}$</choice>
+<choice say="在零处是对得上的。但往后走，曲线比这个陡得多，因为指数上还是四 x。">$4e^x$</choice>
+<choice right="yes" say="对。指数增长快四倍，所以斜率也是四倍。">$4e^{4x}$</choice>
+</ask>
+<say>波形和增长都是这个道理。里面加快多少倍，斜率就乘以多少倍。</say>

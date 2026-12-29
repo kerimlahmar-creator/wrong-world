@@ -1,0 +1,40 @@
+<read box="140,294,586,429" is="wrong">Running down the hallway, my backpack fell off my shoulder.</read>
+<say at="143,297,583,338">Buen comienzo. Nos mete de lleno en la acción.</say>
+<mark box="151,343,357,379"/>
+<world class="English" idea="the first thing after the comma is the one who does it">the backpack is the one running</world>
+<say at="151,343,357,379">Ahora voy a dibujar exactamente lo que dice tu oración (sentence).</say>
+<sketch title="Running down the hallway" width="400" height="156">
+<line x1="8" y1="146" x2="392" y2="146"/>
+<rect x="16" y="16" width="46" height="128"/>
+<rect x="62" y="16" width="46" height="128"/>
+<rect x="292" y="16" width="46" height="128"/>
+<rect x="338" y="16" width="46" height="128"/>
+<circle cx="154" cy="80" r="28" dashed="yes"/>
+<text x="154" y="87" text-anchor="middle">?</text>
+<text x="234" y="64" text-anchor="middle">corriendo</text>
+<arrow x1="194" y1="80" x2="276" y2="80"/>
+</sketch>
+<ask>En tu oración, ¿quién está corriendo?
+<choice say="Eso quisiste decir. Pero mira qué viene justo después de la coma (comma).">yo</choice>
+<choice right="yes" say="Sí. El comienzo se agarra de lo primero después de la coma. Mira.">mi mochila</choice>
+</ask>
+<sketch title="Tu mundo" color="red" width="400" height="156" seconds="4">
+<line x1="8" y1="146" x2="392" y2="146"/>
+<rect x="16" y="16" width="46" height="128"/>
+<rect x="62" y="16" width="46" height="128"/>
+<rect x="292" y="16" width="46" height="128"/>
+<rect x="338" y="16" width="46" height="128"/>
+<g move="min(38*t, 105), 0-5*max(sin(9*t), 0-sin(9*t))">
+<path d="M 134 46 Q 153 14 172 46" color="red"/>
+<rect x="122" y="44" width="62" height="70" rx="16" color="red" fill="red"/>
+<rect x="135" y="78" width="36" height="26" rx="6" color="red"/>
+</g>
+</sketch>
+<say>Ahí va, solita. En tu mundo, la mochila es la que corre, y tú ni estás en el pasillo.</say>
+<ask>Entonces, ¿quién va justo después de la coma?
+<choice right="yes" say="Sí. Pon primero a quien corre.">quien está corriendo</choice>
+<choice say="Así la mochila sigue siendo lo primero después de la coma, y sigue siendo la que corre.">aún mi mochila</choice>
+<choice say="La coma no es el problema. Sin ella, la mochila corre igual.">nadie, quita la coma</choice>
+</ask>
+<fix box="151,343,357,379">I</fix>
+<say>Ahora eres tú quien corre. Termínala en tu hoja: ¿qué notaste de tu mochila?</say>

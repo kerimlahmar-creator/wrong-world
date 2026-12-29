@@ -1,0 +1,20 @@
+<read box="142,282,391,344" is="right">y = \sin(2x)</read>
+<read box="149,364,421,432" is="wrong">y' = \cos(2x)</read>
+<read box="142,452,506,520" is="carried">y'(0) = \cos 0 = 1</read>
+<mark box="257,374,323,420"/>
+<world class="Calculus" idea="whatever speeds up the inside multiplies the slope">every hill is half as steep as it looks</world>
+<say at="493,464,505,500">Tu última línea dice que la pendiente (slope) en cero es uno. Probémoslo en la onda real.</say>
+<slider name="slope" from="0" to="3" value="1" step="0.1">pendiente</slider>
+<graph title="La onda real y tu pendiente" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin(2*x)" color="blue">$\sin(2x)$</curve>
+<curve f="[slope]*x" color="red">tu pendiente</curve>
+<point x="0" y="0" color="black"></point>
+</graph>
+<ask slider="slope" from="1.9" to="2.1">Gira la línea roja hasta que siga la onda en cero.</ask>
+<say>Hace falta un dos, no un uno. La onda real es el doble de empinada de lo que dice tu derivada.</say>
+<ask>Mira dentro del seno. Cuando $x$ sube 1, ¿qué hace $2x$?
+<choice say="Pruébalo. Dos por uno es dos, y dos por dos es cuatro.">sube 1</choice>
+<choice right="yes" say="Sí. Todo lo de adentro pasa el doble de rápido, así que la onda sube el doble de rápido.">sube 2</choice>
+</ask>
+<fix box="257,374,323,420">2\cos</fix>
+<say>Ese dos extra es la regla de la cadena (chain rule). Rehaz tu última línea. ¿Qué pendiente te sale?</say>

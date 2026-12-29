@@ -1,0 +1,8 @@
+<title>Tente uma parecida</title>
+<write>Desenvolva (multiply out) $(2x + 1)^2$.</write>
+<ask>Quanto dá?
+<choice say="Coloque um no lugar de x. Três ao quadrado é nove, mas isso dá cinco.">$4x^2 + 1$</choice>
+<choice say="Coloque um no lugar de x. Três ao quadrado é nove, mas isso dá sete. Ainda falta uma faixa.">$4x^2 + 2x + 1$</choice>
+<choice right="yes" say="Isso. Coloque um no lugar de x, e os dois lados dão nove.">$4x^2 + 4x + 1$</choice>
+</ask>
+<say>Sempre tem duas faixas. Se ficar em dúvida, coloque um no lugar de x e faça a conta.</say>

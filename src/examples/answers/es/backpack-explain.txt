@@ -1,0 +1,19 @@
+<title>El comienzo agarra a su vecino</title>
+<sketch title="Quién se queda corriendo" width="400" height="180">
+<rect x="10" y="20" width="150" height="50" rx="8"/>
+<text x="85" y="51" text-anchor="middle">Running,</text>
+<arrow x1="162" y1="45" x2="222" y2="45" color="red"/>
+<rect x="226" y="20" width="160" height="50" rx="8" color="red"/>
+<text x="306" y="51" text-anchor="middle" color="red">my backpack</text>
+<rect x="10" y="110" width="150" height="50" rx="8"/>
+<text x="85" y="141" text-anchor="middle">Running,</text>
+<arrow x1="162" y1="135" x2="222" y2="135" color="green"/>
+<rect x="226" y="110" width="160" height="50" rx="8" color="green"/>
+<text x="306" y="141" text-anchor="middle" color="green">I</text>
+</sketch>
+<say at="143,297,583,338">Tu comienzo dice qué hace alguien, pero no quién. Así que el lector toma al primero que encuentra.</say>
+<write>Justo después de la coma (comma): quien hace la palabra con -ing.</write>
+<ask>¿Cuál de estas está bien?
+<choice say="Entonces el teléfono estaba almorzando.">Eating lunch, my phone rang.</choice>
+<choice right="yes" say="Sí. Tú eres quien come, y vas justo después de la coma.">Eating lunch, I heard music.</choice>
+</ask>

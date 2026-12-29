@@ -1,0 +1,8 @@
+<title>Làm thử bài tương tự</title>
+<write>Magie cháy với ánh sáng trắng chói và biến thành $MgO$.</write>
+<ask>Phương trình nào đã cân bằng (balanced)?
+<choice say="Đếm oxi xem. Hai vào mà một ra, vậy là lại có một nguyên tử biến mất.">$Mg + O_2 \to MgO$</choice>
+<choice say="Oxi giờ ổn rồi. Nhưng một magie đi vào, mà hai đi ra.">$Mg + O_2 \to 2MgO$</choice>
+<choice right="yes" say="Đúng. Hai magie và hai oxi, trước và sau.">$2Mg + O_2 \to 2MgO$</choice>
+</ask>
+<say>Không có gì biến mất, cũng không có gì từ đâu chui ra. Cân bằng phương trình chỉ là vậy thôi.</say>

@@ -1,0 +1,8 @@
+<title>Prueba uno parecido</title>
+<write>Desarrolla $(2x + 1)^2$.</write>
+<ask>¿Qué te sale?
+<choice say="Pon uno en x. Tres al cuadrado es nueve, pero esto da cinco.">$4x^2 + 1$</choice>
+<choice say="Pon uno en x. Tres al cuadrado es nueve, pero esto da siete. Aún falta una franja.">$4x^2 + 2x + 1$</choice>
+<choice right="yes" say="Sí. Pon uno en x y los dos lados dan nueve.">$4x^2 + 4x + 1$</choice>
+</ask>
+<say>Siempre hay dos franjas. Si dudas, pon uno en x y cuenta.</say>

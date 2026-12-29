@@ -1,0 +1,8 @@
+<title>Try one like it</title>
+<write>Magnesium burns with a bright white light and turns into $MgO$.</write>
+<ask>Which equation is balanced?
+<choice say="Count the oxygen. Two go in and one comes out, so an atom has vanished again.">$Mg + O_2 \to MgO$</choice>
+<choice say="The oxygen is fine now. But one magnesium goes in, and two come out.">$Mg + O_2 \to 2MgO$</choice>
+<choice right="yes" say="Yes. Two magnesium and two oxygen, before and after.">$2Mg + O_2 \to 2MgO$</choice>
+</ask>
+<say>Nothing vanished, and nothing came out of nowhere. That's all that balancing is.</say>

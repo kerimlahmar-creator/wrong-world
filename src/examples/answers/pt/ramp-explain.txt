@@ -1,0 +1,19 @@
+<title>Para onde vai o puxão da gravidade</title>
+<slider name="steep" from="0" to="80" value="30" step="1" unit="°">inclinação</slider>
+<sketch title="Um puxão, duas partes" width="400" height="300">
+<g transform="rotate([steep] 200 150)"><line x1="60" y1="170" x2="340" y2="170"/><rect x="172" y="130" width="56" height="40"/></g>
+<arrow x1="200" y1="150" x2="200" y2="270"/>
+<text x="212" y="288">gravidade</text>
+<arrow x1="200" y1="150" x2="[200-120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*cos(steep*pi/180)^2]" color="gray"/>
+<text x="[190-120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[150+120*cos(steep*pi/180)^2]" text-anchor="end" color="gray">contra a rampa</text>
+<arrow x1="200" y1="150" x2="[200+120*sin(steep*pi/180)*cos(steep*pi/180)]" y2="[150+120*sin(steep*pi/180)^2]" color="green"/>
+<text x="[214+120*sin(steep*pi/180)*cos(steep*pi/180)]" y="[146+120*sin(steep*pi/180)^2]" color="green">ao longo da rampa</text>
+</sketch>
+<say>A gravidade puxa direto para baixo. A rampa divide esse puxão em dois, e só a parte verde faz o bloco deslizar.</say>
+<ask slider="steep" from="70" to="80">Incline a rampa até quase virar um paredão. Observe a seta verde.</ask>
+<say>No chão plano ela é zero, e num paredão é a gravidade inteira. É isso que o seno (sine) faz: vai de zero a um.</say>
+<math>\text{ao longo da rampa} = mg\sin\theta</math>
+<ask>Então o que $mg\cos\theta$ te diz?
+<choice right="yes" say="Isso, é a seta cinza. Você vai precisar dela assim que aparecer atrito (friction).">o empurrão contra a rampa</choice>
+<choice say="Essa é a seta preta, m vezes g. Ela não muda, não importa como você incline a rampa.">quanto o bloco pesa</choice>
+</ask>

@@ -1,0 +1,22 @@
+<say at="395,289,475,337">Dos aguas, así los dos oxígenos tienen lugar.</say>
+<fix box="395,289,475,337">2H_2O</fix>
+<say at="146,293,192,337">Dos aguas necesitan cuatro átomos de hidrógeno (hydrogen), así que toma dos de estos.</say>
+<fix box="144,290,194,339">2H_2</fix>
+<say at="220,374,608,417">Ahora tu conteo también cambia.</say>
+<fix box="217,371,611,428">4 before, 4 after</fix>
+<sketch title="Nada desaparece" color="green" width="400" height="230">
+<circle cx="40" cy="36" r="19" color="gray" fill="gray"/>
+<circle cx="77" cy="36" r="19" color="gray" fill="gray"/>
+<circle cx="40" cy="92" r="19" color="gray" fill="gray"/>
+<circle cx="77" cy="92" r="19" color="gray" fill="gray"/>
+<circle cx="34" cy="170" r="28" color="blue" fill="blue"/>
+<circle cx="89" cy="170" r="28" color="blue" fill="blue"/>
+<arrow x1="165" y1="112" x2="230" y2="112" color="black"/>
+<circle cx="320" cy="42" r="28" color="blue" fill="blue"/>
+<circle cx="285" cy="72" r="19" color="gray" fill="gray"/>
+<circle cx="355" cy="72" r="19" color="gray" fill="gray"/>
+<circle cx="320" cy="152" r="28" color="blue" fill="blue"/>
+<circle cx="285" cy="182" r="19" color="gray" fill="gray"/>
+<circle cx="355" cy="182" r="19" color="gray" fill="gray"/>
+</sketch>
+<say>Antes de decir que una ecuación (equation) está balanceada, cuenta cada tipo de átomo en ambos lados, no solo el primero.</say>

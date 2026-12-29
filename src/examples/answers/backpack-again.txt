@@ -1,0 +1,11 @@
+<title>Try one like it</title>
+<write>After eating lunch, the bell rang.</write>
+<ask>In this sentence, who had lunch?
+<choice say="That's who you'd expect. But look at the first thing after the comma.">the students</choice>
+<choice right="yes" say="Yes. The bell comes right after the comma, so the bell had lunch.">the bell</choice>
+</ask>
+<ask>How could it start instead?
+<choice right="yes" say="Yes. Now there's somebody to eat it.">After we ate lunch,</choice>
+<choice say="That still doesn't say who's eating, so the bell gets the job again.">After eating our lunch,</choice>
+</ask>
+<say>Ask who's doing it, then look right after the comma. That catches most sentences like these.</say>

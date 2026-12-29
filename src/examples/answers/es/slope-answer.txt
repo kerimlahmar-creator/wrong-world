@@ -1,0 +1,11 @@
+<say at="257,374,323,420">Adentro hay dos equis, así que sale un dos al frente.</say>
+<fix box="257,374,323,420">2\cos</fix>
+<say at="315,467,426,502">El mismo dos va aquí, y el coseno (cosine) de cero es uno.</say>
+<fix box="313,465,428,505">2\cos 0</fix>
+<fix box="493,464,505,500">2</fix>
+<graph title="Pendiente (slope) 2 en cero" color="green" x="-1.6,1.6" y="-1.6,1.6">
+<curve f="sin(2*x)" color="blue">$\sin(2x)$</curve>
+<curve f="2*x" color="green">pendiente 2</curve>
+<point x="0" y="0" color="black"></point>
+</graph>
+<say>Siempre puedes revisar una pendiente así. Cerca de ese punto, la recta y la curva deben quedar una encima de la otra.</say>

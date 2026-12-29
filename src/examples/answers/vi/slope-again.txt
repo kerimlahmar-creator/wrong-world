@@ -1,0 +1,8 @@
+<title>Làm thử bài tương tự</title>
+<write>$y = e^{4x}$ dốc cỡ nào?</write>
+<ask>$y'$ là…
+<choice say="Tại không, cái này cho hệ số góc (slope) bằng một. Đó là e mũ x thường, còn hàm này tăng nhanh gấp bốn.">$e^{4x}$</choice>
+<choice say="Tại không thì khớp. Nhưng đi xa hơn, đường cong dốc hơn thế này nhiều, vì số bốn x vẫn còn trên số mũ.">$4e^x$</choice>
+<choice right="yes" say="Đúng. Số mũ tăng nhanh gấp bốn, nên độ dốc cũng lớn gấp bốn.">$4e^{4x}$</choice>
+</ask>
+<say>Với sóng hay với tăng trưởng cũng vậy. Cái gì làm phần bên trong nhanh lên thì nhân độ dốc lên.</say>

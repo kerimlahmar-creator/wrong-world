@@ -1,0 +1,8 @@
+<title>Tente uma parecida</title>
+<write>Qual é a inclinação (slope) de $y = e^{4x}$?</write>
+<ask>$y'$ é…
+<choice say="No zero, isso dá inclinação um. Essa é a do e elevado a x puro, e esta cresce quatro vezes mais rápido.">$e^{4x}$</choice>
+<choice say="No zero, bate. Mas mais adiante a curva fica bem mais íngreme que isso, porque o quatro x continua lá no expoente.">$4e^x$</choice>
+<choice right="yes" say="Isso. O expoente cresce quatro vezes mais rápido, então a inclinação é quatro vezes maior.">$4e^{4x}$</choice>
+</ask>
+<say>Funciona do mesmo jeito para ondas e para crescimento. O que acelera a parte de dentro multiplica a inclinação.</say>

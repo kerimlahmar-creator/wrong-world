@@ -1,0 +1,23 @@
+<title>每一项都要乘到每一项</title>
+<sketch title="$(x + 3)$ 乘以 $(x + 3)$" width="400" height="260">
+<rect x="90" y="36" width="130" height="130" color="blue" fill="blue"/>
+<rect x="220" y="36" width="80" height="130" color="green" fill="green"/>
+<rect x="90" y="166" width="130" height="80" color="green" fill="green"/>
+<rect x="220" y="166" width="80" height="80" color="orange" fill="orange"/>
+<text x="155" y="26" text-anchor="middle">$x$</text>
+<text x="260" y="26" text-anchor="middle">3</text>
+<text x="74" y="107" text-anchor="middle">$x$</text>
+<text x="74" y="212" text-anchor="middle">3</text>
+<text x="155" y="107" text-anchor="middle" color="blue">$x^2$</text>
+<text x="260" y="107" text-anchor="middle" color="green">$3x$</text>
+<text x="155" y="212" text-anchor="middle" color="green">$3x$</text>
+<text x="260" y="212" text-anchor="middle" color="orange">9</text>
+</sketch>
+<say>每条边分两段，一段 x，一段三。所以这个正方形 (square) 有四个格子，不是两个。</say>
+<math>x \cdot x + 3 \cdot x + x \cdot 3 + 3 \cdot 3</math>
+<say>你那一行只算了第一个和最后一个格子。</say>
+<ask>那 $(x + 5)^2$ 的中间项 (middle term) 是什么？
+<choice say="五 x 只是一个长条，长条总是有两个。">$5x$</choice>
+<choice right="yes" say="对。两个五 x 的长条。">$10x$</choice>
+<choice say="二十五是角落里的小正方形。">$25$</choice>
+</ask>

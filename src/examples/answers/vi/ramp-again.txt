@@ -1,0 +1,8 @@
+<title>Làm thử bài tương tự</title>
+<write>Một khối nằm trên dốc nghiêng góc $\theta$. Dốc đẩy lại nó mạnh cỡ nào?</write>
+<ask>Phản lực (normal force) $N$ là…
+<choice say="Thử trên mặt phẳng ngang xem. Cái này ra số không, tức là sàn chẳng đỡ khối chút nào.">$mg\sin\theta$</choice>
+<choice right="yes" say="Đúng. Trên mặt ngang thì nó bằng cả trọng lượng, còn ở vách đứng thì bằng không.">$mg\cos\theta$</choice>
+<choice say="Cái đó đúng trên mặt ngang. Nhưng khối đang rơi sát vách đứng thì vách đâu có đẩy nó.">$mg$</choice>
+</ask>
+<say>Khi nào không chắc, thử mặt phẳng ngang, rồi thử vách đứng. Chỉ có một đáp án qua được cả hai.</say>

@@ -1,0 +1,22 @@
+<title>Cambia cuántas, no qué</title>
+<sketch title="$2H_2O$ son dos aguas enteras" width="400" height="130">
+<circle cx="100" cy="50" r="31" color="blue" fill="blue"/>
+<circle cx="62" cy="84" r="21" color="gray" fill="gray"/>
+<circle cx="138" cy="84" r="21" color="gray" fill="gray"/>
+<text x="100" y="54" text-anchor="middle">O</text>
+<text x="60" y="91" text-anchor="middle">H</text>
+<text x="140" y="91" text-anchor="middle">H</text>
+<circle cx="290" cy="50" r="31" color="blue" fill="blue"/>
+<circle cx="252" cy="84" r="21" color="gray" fill="gray"/>
+<circle cx="328" cy="84" r="21" color="gray" fill="gray"/>
+<text x="290" y="54" text-anchor="middle">O</text>
+<text x="250" y="91" text-anchor="middle">H</text>
+<text x="330" y="91" text-anchor="middle">H</text>
+</sketch>
+<say>El número grande de adelante dice cuántas moléculas (molecules) tienes. El pequeño dice de qué está hecha cada una.</say>
+<write>Los números pequeños no se tocan. Si cambias uno, es otra sustancia (substance).</write>
+<ask>Dos aguas necesitan cuatro átomos de H. ¿Cuántos $H_2$ son?
+<choice say="Cuatro traerían ocho átomos, porque cada uno ya tiene dos.">4</choice>
+<choice right="yes" say="Sí. Dos moléculas con dos átomos cada una.">2</choice>
+<choice say="Uno trae dos átomos, y eso alcanza para una sola agua.">1</choice>
+</ask>

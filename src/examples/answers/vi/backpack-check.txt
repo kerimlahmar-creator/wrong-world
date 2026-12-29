@@ -1,0 +1,40 @@
+<read box="140,294,586,429" is="wrong">Running down the hallway, my backpack fell off my shoulder.</read>
+<say at="143,297,583,338">Mở bài hay đấy. Nó đưa người đọc vào ngay giữa hành động.</say>
+<mark box="151,343,357,379"/>
+<world class="English" idea="the first thing after the comma is the one who does it">the backpack is the one running</world>
+<say at="151,343,357,379">Giờ mình sẽ vẽ đúng y những gì câu của em nói.</say>
+<sketch title="Running down the hallway" width="400" height="156">
+<line x1="8" y1="146" x2="392" y2="146"/>
+<rect x="16" y="16" width="46" height="128"/>
+<rect x="62" y="16" width="46" height="128"/>
+<rect x="292" y="16" width="46" height="128"/>
+<rect x="338" y="16" width="46" height="128"/>
+<circle cx="154" cy="80" r="28" dashed="yes"/>
+<text x="154" y="87" text-anchor="middle">?</text>
+<text x="234" y="64" text-anchor="middle">đang chạy</text>
+<arrow x1="194" y1="80" x2="276" y2="80"/>
+</sketch>
+<ask>Trong câu của em, ai đang chạy?
+<choice say="Ý em là vậy. Nhưng nhìn xem cái gì đứng ngay sau dấu phẩy.">em</choice>
+<choice right="yes" say="Đúng. Phần mở đầu chộp lấy thứ đầu tiên sau dấu phẩy. Xem này.">ba lô của em</choice>
+</ask>
+<sketch title="Thế giới của em" color="red" width="400" height="156" seconds="4">
+<line x1="8" y1="146" x2="392" y2="146"/>
+<rect x="16" y="16" width="46" height="128"/>
+<rect x="62" y="16" width="46" height="128"/>
+<rect x="292" y="16" width="46" height="128"/>
+<rect x="338" y="16" width="46" height="128"/>
+<g move="min(38*t, 105), 0-5*max(sin(9*t), 0-sin(9*t))">
+<path d="M 134 46 Q 153 14 172 46" color="red"/>
+<rect x="122" y="44" width="62" height="70" rx="16" color="red" fill="red"/>
+<rect x="135" y="78" width="36" height="26" rx="6" color="red"/>
+</g>
+</sketch>
+<say>Nó chạy đi một mình kìa. Trong thế giới của em, cái ba lô là thứ đang chạy, còn em thậm chí không ở hành lang.</say>
+<ask>Vậy ai phải đứng ngay sau dấu phẩy?
+<choice right="yes" say="Đúng. Đặt người chạy lên trước.">người đang chạy</choice>
+<choice say="Vậy thì cái ba lô vẫn là thứ đầu tiên sau dấu phẩy, nên nó vẫn là thứ đang chạy.">vẫn là cái ba lô</choice>
+<choice say="Dấu phẩy không phải vấn đề. Bỏ nó đi thì cái ba lô vẫn cứ chạy.">không ai, bỏ dấu phẩy</choice>
+</ask>
+<fix box="151,343,357,379">I</fix>
+<say>Giờ em là người đang chạy. Viết nốt trên trang của em: em nhận thấy gì về cái ba lô?</say>

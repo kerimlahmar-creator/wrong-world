@@ -1,0 +1,11 @@
+<title>Tente uma parecida</title>
+<write>After eating lunch, the bell rang.</write>
+<ask>Nesta frase, quem almoçou?
+<choice say="É o que a gente esperaria. Mas olhe a primeira coisa depois da vírgula (comma).">os alunos</choice>
+<choice right="yes" say="Isso. O sinal vem logo depois da vírgula, então foi o sinal que almoçou.">o sinal</choice>
+</ask>
+<ask>De que outro jeito ela poderia começar?
+<choice right="yes" say="Isso. Agora tem alguém para comer o almoço.">After we ate lunch,</choice>
+<choice say="Isso ainda não diz quem está comendo, então sobra para o sinal de novo.">After eating our lunch,</choice>
+</ask>
+<say>Pergunte quem está fazendo a ação e olhe logo depois da vírgula. Isso pega a maioria das frases assim.</say>
