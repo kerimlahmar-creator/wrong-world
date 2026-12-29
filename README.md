@@ -4,7 +4,7 @@
 
 ![The start screen. A student wrote mg cos θ = ma. In their world, a block slides on flat ground by itself. In the real world, it stays put.](pictures/start.png)
 
-Made for Cosmo Hacks 2026, in the Middle/High School division. The theme is Tech for Student & Community Life.
+Made for [Cosmo Hacks 2026](https://www.cosmohacks.com), in the Middle & High School division. The theme is Tech for Student & Community Life. [Here's how AI was used](#how-ai-was-used).
 
 ## The problem
 
@@ -44,7 +44,9 @@ People have asked for this. One [parent](https://philip.greenspun.com/blog/2025/
 
 **Without an account:** [run it on your computer](#work-on-it) and visit the five worlds on the start screen. They don't ask Claude anything, not even for the new problem at the end. When you explain it, you compare your words with the idea yourself.
 
-**With your own homework:** open the [whiteboard on claude.ai](https://claude.ai/artifact/ENwfygqnYj4Xv8LMzpCgTx) in Chrome, signed in to Claude. There are four ways to show your page:
+**With your own homework:** open the [whiteboard on claude.ai](https://claude.ai/artifact/ENwfygqnYj4Xv8LMzpCgTx) in Chrome, signed in to Claude. **That page is still private**, so for now the link only works for Kerim Lahmar, who made it, and everyone else gets an error. The five worlds don't need that page.
+
+On the whiteboard, there are four ways to show your page:
 
 - **Use a camera.** This is any camera of your computer. If there's a phone among them, it takes the phone.
 - **Use my phone.** A small moving drawing shows how to set your phone up. There are three ways to connect it:
@@ -79,7 +81,7 @@ During a lesson:
 6. **Teaching** (`src/teacher/`). `teacher.ts` says a line, draws while it talks, and stops at every question until you answer. `aloud.ts` turns math into words a voice can say, and `pick.ts` finds the answer you mean when you say one. `watcher.ts` decides when to look while you write, and when to keep quiet. `several.ts` keeps track of the mistakes that are left on a page. When you explain it to a friend, `prompt.ts` tells Claude how to play the friend.
 7. **Opening the page** (`src/board/work.ts`). Finds the empty space between two of your lines and moves everything below it down. A letter always stays in one piece.
 8. **Laying out the board** (`src/board/board.ts`). Puts your world and the real one next to each other, and keeps your line, the pictures and the question in view together. When the teacher writes on your page again, the board scrolls back to it.
-9. **Working out the pictures** (`formula.ts`, `graph.ts`, `sketch.ts`, `values.ts`). Claude only writes formulas. Ordinary code works out every point, every movement, and what changes while you drag a slider.
+9. **Working out the pictures** (`formula.ts`, `graph.ts`, `sketch.ts`, `values.ts`). Claude only writes simple shapes and labels, where they go, and formulas. Ordinary code works out every point of a curve, every movement, and what changes while you drag a slider.
 10. **Writing and drawing by hand** (`writing.ts`, `drawing.ts`, `pen.ts`). Turns math like `\frac{1}{2}` into handwriting, shakes every line a little, finds free spots for the labels, and moves the marker along each stroke.
 11. **Remembering** (`src/memory/`). `memory.ts` keeps a list of your wrong worlds and works out when each one comes back. Miss it, and it goes back one step.
 12. **Talking in your language** (`src/language/`). In the code, every sentence is in English. `language.ts` looks up the same one in your language, and `prompt.ts` tells Claude which one to talk in. A test makes sure that no sentence is missing.
@@ -102,17 +104,17 @@ A phone that leans on a cup sees your page from the side. The page looks squashe
 
 If you drag the corners yourself, it moves them exactly onto the nearest edges, because nobody hits a corner with a finger. Do it a second time, and it takes them as they are.
 
-How well does that work? All of these desks are drawn by the computer, with a phone that leans back against something next to the paper. None of them was used to build it:
+How well does that work? All of these desks are drawn by the computer, with a phone that leans back against something next to the paper. None of these desks was used to build it:
 
 - **Finding the page:** right on 98 of 100 desks, half of them within two seconds after the page was put there. On the other two it found nothing.
 - **Not taking something else:** on 100 desks without a page, it never put a shirt or anything else on the board by itself. A few times, it asked about a shirt.
-- **Pages of real handwritten notes:** it found the page on all 40 desks and turned it the right way up. On three of them it left out the strip with the spiral, and on one very light desk it took too much on one side.
+- **Pages of real handwritten notes:** it found the page on all 40 desks and turned it the right way up. On three of them it left out the strip with the spiral, and on one very light desk it took too much on one side. The notes themselves weren't new to it: `upright.ts` was fitted on the same pages.
 
 **The colors mean something.** Red is your world, green is the real one, blue is a question, and purple is your own marker. Everything else is black, white or gray, apart from the little earth in the logo, the oxygen atoms, and the camera's sign.
 
 ## What studies say
 
-These are other people's studies about the ideas behind it. Nobody has tested Wrong World itself yet.
+These are other people's studies about the ideas behind it. There's no study about Wrong World itself yet.
 
 **For it**
 
@@ -149,11 +151,11 @@ Your photo, or what you typed, goes to Claude when you press a button, not befor
 - White paper on a nearly white desk is sometimes not found. Then press **Mark the corners** and drag the four dots.
 - Small, blurry photos are hard. It then says what it can't read and asks.
 - Very pale pencil can get lost with the paper. Then the paper stays on the board, or **Show photo** brings it back.
-- No students have tried it yet.
+- Apart from Kerim, no students have tried it yet.
 
 ## Work on it
 
-You need [Node](https://nodejs.org) 22 or newer.
+You need [Node](https://nodejs.org) 24, or 22 from 22.12 on.
 
 ```bash
 npm install
@@ -171,6 +173,15 @@ The first checks the reading, lifting, writing and drawing. The second uses the 
 
 `first-version/` is where this started on December 24, 2026: one ramp problem, with no AI.
 
+## How AI was used
+
+- **The idea:** Kerim Lahmar formulated it: a phone leans next to your homework, and a whiteboard on your computer shows what your answers would look like. That was in a chat with Claude, which suggested the wrong worlds and the name. Claude also looked for studies and for projects that do something close, with its own web search, [Perplexity](https://www.perplexity.ai) and [Firecrawl](https://www.firecrawl.dev).
+- **The code:** [Claude Code](https://claude.com/product/claude-code) wrote it, and also the tests, the translations and this file.
+- **Testing:** Kerim tried it out and found bugs. For example, the camera took a white shirt for the page, it couldn't read handwriting from the side, new writing didn't show up by itself, and the code to scan opened a new chat instead of the camera. Claude Code then fixed them.
+- **In the app:** Claude reads your page, looks for the mistake, decides what to draw, makes up the next problem and plays the friend. What it's told is in [`prompt.ts`](src/claude/prompt.ts). Claude.ai also turns its words into a voice, and your voice into words. The five worlds on the start screen are answers that were saved. On claude.ai, only **Let me explain it** asks Claude there, and on your own computer nothing does.
+
+Claude can be wrong. That's why [ordinary code does the math a second time](src/board/second-look.ts), and why the board shows how it read your line, so you can correct it.
+
 ## Credits
 
 **Acting out a wrong answer isn't a new idea.** Researchers in Japan call it error-based simulation. See Hirashima, Imai, Horiguchi and Toumoto, [Error-Based Simulation to Promote Awareness of Errors in Elementary Mechanics and Its Evaluation](https://doi.org/10.3233/978-1-60750-028-5-409) (2009).
@@ -179,8 +190,12 @@ The first checks the reading, lifting, writing and drawing. The second uses the 
 
 **Projects that do something close:** [Sketch Lab](https://github.com/aayushs-edu/sketch-lab) turns a drawing of a physics problem into a simulation. [Pen-Up](https://github.com/divya2008-star/pen-up) and [Over the Shoulder](https://github.com/007Aurick/Over-the-Shoulder) watch you work on paper and point out your first wrong step. Apps such as Stimy, GeoGebra and Goodnotes say they do that too. In [Snorkl](https://help.snorkl.app/en/articles/12615061-what-is-snorkl), students explain their thinking out loud, and an AI answers [in their own language](https://help.snorkl.app/en/articles/12675248-getting-feedback-in-40-languages). That's where the ideas for **Let me explain it** and for the languages come from. In [Khan Academy's essay tool](https://blog.khanacademy.org/new-essay-feedback-tool/), students paste in a draft and get notes on it, and that's where **Type it** comes from. Apps such as [GradePulse](https://apps.apple.com/us/app/id1598835335) collect your mistakes in a notebook, and that's where the correction comes from. [Wayground](https://help.wayground.com/support/solutions/articles/158000404941-power-ups-their-types), which used to be called Quizizz, had power-ups that take away wrong answers. **I'm not sure** does that too, and it says why. [Photomath](https://photomath.com/) sometimes has more than one method to choose from, and that's where **Show another way** comes from.
 
-**For the camera:** Microsoft Research [scanned whiteboards](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2004-91.pdf) with people standing in front of them in 2004. The idea to look at small squares, and only update the ones that nobody covers, comes from there. Asking for the sharpest picture and picking a lens is an idea from [nuxt-document-scanner](https://github.com/switzerchees/nuxt-document-scanner), and dragging the corners by hand is one from [document-autocapture](https://github.com/maazkhan77/document-autocapture). No code was copied. The 74 photos with known corners are from SmartDoc 2015, in [this copy](https://huggingface.co/datasets/dronefreak/SmartDoc2015-Page-Detection) (CC BY 4.0, [original](https://doi.org/10.5281/zenodo.1230218)). They aren't part of this project's files.
+**For the camera:** Microsoft Research [scanned whiteboards](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2004-91.pdf) with people standing in front of them in 2004. The idea to look at small squares, and only update the ones that nobody covers, comes from there. Asking for the sharpest picture and picking a lens is an idea from [nuxt-document-scanner](https://github.com/switzerchees/nuxt-document-scanner), and dragging the corners by hand is one from [document-autocapture](https://github.com/maazkhan77/document-autocapture). No code was copied. The 74 photos with known corners are from SmartDoc 2015, in [this copy](https://huggingface.co/datasets/dronefreak/SmartDoc2015-Page-Detection) (CC BY 4.0, [original](https://doi.org/10.5281/zenodo.1230218)). The handwritten notes are 17 pages from [Handwritten Physics Notes](https://huggingface.co/datasets/HumynLabs/Handwritten-Physics-Notes-Dataset) by HumynLabs (CC BY 4.0). `upright.ts` was fitted on those, on 12 students' pages from [DrawEduMath](https://huggingface.co/datasets/allenai/DrawEduMath) (CC BY-NC 4.0), and on pages drawn by the computer. None of these photos are part of this project's files.
 
-**AI:** Claude Code wrote the code, the tests and this file. Claude also reads the homework and decides what to draw.
+**In the page:** [uqr](https://github.com/unjs/uqr) by Anthony Fu makes the code to scan (MIT). It's based on [a generator by Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library). The three fonts are free under the [SIL Open Font License](https://openfontlicense.org): [Mynerve](https://github.com/carolinashort/MyNerve) by Carolina Short, [Nanum Pen Script](https://fonts.google.com/specimen/Nanum+Pen+Script) by Sandoll, and [Commissioner](https://github.com/kosbarts/Commissioner) by Kostas Bartsokas. They come as packages from [Fontsource](https://fontsource.org).
 
-**Packages:** [Vite](https://vite.dev), [uqr](https://github.com/unjs/uqr) for the code to scan, and three open fonts: Mynerve, Nanum Pen Script and Commissioner.
+**To build and test it:** [Vite](https://vite.dev) and [Vitest](https://vitest.dev) (MIT), [TypeScript](https://www.typescriptlang.org) and [Playwright](https://playwright.dev) (Apache 2.0), and the types for Node from [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) (MIT). What only `first-version/` uses is in [its own credits](first-version/README.md#credits).
+
+## License
+
+[MIT](LICENSE), for everything in this repository. The packages and fonts aren't in it. `npm install` gets them, and they keep their own licenses.
